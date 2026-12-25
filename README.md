@@ -333,6 +333,19 @@ vulnerabilities go through each client's private disclosure channel ([SECURITY.m
 The [Giveth project](https://giveth.io/project/prspec-automated-eip-compliance-checker-for-ethereum)
 remains available for voluntary contributions.
 
+### Grant milestone progress
+
+| Milestone | Tentative delivery target | Status |
+| --- | --- | --- |
+| A — Production-ready packaging and docs | Late Dec 2026 / early Jan 2027 | In progress |
+| B — First client onboarding | Jan–Feb 2027 | Planned |
+| C — Live pipeline integration and continuous checking | Feb–Mar 2027 | Planned |
+| D — Multi-client adoption | Mar–Apr 2027 | Planned |
+| E — Majority client adoption | May–Jun 2027 | Planned |
+
+See the [milestone tracker](docs/milestones.md) for the full checklist and evidence.
+These are planning estimates, subject to change and reviewer/client coordination, not contractual deadlines.
+
 The most useful contribution from a client team is technical: run the witness matrix or the pilot
 on one PR, and tell us whether it saved review time or added noise.
 
