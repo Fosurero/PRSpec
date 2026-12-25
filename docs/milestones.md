@@ -15,11 +15,11 @@ The windows below are **tentative delivery targets** for planning, not binding d
 ## A — Production-ready packaging and docs
 
 - [ ] Publish the CLI and Docker image using pinned, reproducible builds; provide one documented command that completes an analysis from a clean checkout.
-- [ ] Publish integration documentation for local models and API-key-based inference, with realistic per-run cost estimates.
-- [x] Demonstrate successful public CI running PRSpec's own test suite. [Baseline run #1](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed five jobs at `9da18b7`.
+- [x] Publish integration documentation for local models and API-key-based inference, with realistic per-run cost estimates. [Public guide at `b7e11ee`](https://github.com/PRSpec/PRSpec/blob/b7e11ee15c4dbaa869b1abb60503492a33f6cd54/docs/integration.md).
+- [x] Demonstrate successful public CI running PRSpec's own test suite. [Candidate run #2](https://github.com/PRSpec/PRSpec/actions/runs/51736193290) passed all five jobs at `b7e11ee`.
 
-The [integration guide](integration.md) covers the clean-checkout demo, pinned builds, both provider paths and token-based estimates. See the [verification record](../VERIFICATION.md) and [release checklist](release-2.0.0.md).
-The baseline covers that commit only. Check the exact candidate in [PRSpec/PRSpec release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a).
+See the [integration guide](integration.md), [verification record](../VERIFICATION.md) and [release checklist](release-2.0.0.md).
+For subsequent commits, check the exact SHA in [PRSpec/PRSpec release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a).
 A tagged CLI, published image digest and reviewer acceptance remain outstanding.
 
 ## B — First client onboarding

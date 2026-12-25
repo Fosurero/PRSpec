@@ -2,15 +2,27 @@
 
 ## Public CI
 
-[Run #1 on PRSpec/PRSpec](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed all five jobs on
+[Candidate run #2](https://github.com/PRSpec/PRSpec/actions/runs/51736193290) passed all five jobs on
+[`PRSpec/PRSpec` at `b7e11ee`](https://github.com/PRSpec/PRSpec/commit/b7e11ee15c4dbaa869b1abb60503492a33f6cd54)
+on `release/milestone-a`. The [integration guide for that revision](https://github.com/PRSpec/PRSpec/blob/b7e11ee15c4dbaa869b1abb60503492a33f6cd54/docs/integration.md)
+covers the separate local model demo, API-key use and estimated costs.
+
+| Public job | Result |
+| --- | --- |
+| [Python 3.10.22](https://github.com/PRSpec/PRSpec/actions/runs/51736193290/job/159936280282) | 288 passed, 2 skipped |
+| [Python 3.12.14](https://github.com/PRSpec/PRSpec/actions/runs/51736193290/job/159936280239) | 288 passed, 2 skipped |
+| [Python 3.13.18](https://github.com/PRSpec/PRSpec/actions/runs/51736193290/job/159936280291) | 288 passed, 2 skipped |
+| [Docker](https://github.com/PRSpec/PRSpec/actions/runs/51736193290/job/159936280376) | Built and ran the CLI as uid 10001. All three Besu witness checks matched. |
+| [Pinned clients](https://github.com/PRSpec/PRSpec/actions/runs/51736193290/job/159936279938) | All mapped checks matched for both EIPs. The job uploaded the witness matrix. |
+
+[Earlier baseline run #1 on PRSpec/PRSpec](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed all five jobs on
 [`release/milestone-a` at `9da18b7`](https://github.com/PRSpec/PRSpec/commit/9da18b79ce58136361ac583021141852ddecde4b).
 The three Python jobs each reported 233 passed and two skipped. [Python 3.13 job](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852728467) ·
 [Docker](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852728215) · [witness matrix](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852727922).
 
-This is the baseline. For a later revision, open [release-branch runs](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a),
-match the full SHA and check all job conclusions. The candidate uses pinned client commits
-for its witness matrix. The [Besu fork demonstration](docs/evidence/2026-11-12/besu-fork-e2e/README.md)
-is a different workflow. See [local reproduction](docs/integration.md) for the CLI, wheel and container.
+For a later revision, open [release-branch runs](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a),
+match the full SHA and check all job conclusions. The [Besu fork demonstration](docs/evidence/2026-11-12/besu-fork-e2e/README.md)
+is a different workflow. These tests establish neither client-team adoption nor publication of the CLI and image.
 
 ## November 10, 2026 snapshot
 
