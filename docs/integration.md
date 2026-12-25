@@ -44,6 +44,34 @@ Inspect `.prspec-demo/server.log` locally. Reruns validate cached inputs. Move
 Python distributions, PyPI, GitHub and Hugging Face. Use `./scripts/demo.sh --witness-only`
 to omit the server and model, including on machines without the native runtime.
 
+## Install the published release
+
+The [project fork](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) distributes version 2.0.0 as a wheel and Linux amd64 container.
+Use a new directory with uv, Git, curl and sha256sum. The example pins the runtime lock to the tagged source and verifies the wheel before installation.
+
+```bash
+git clone --branch v2.0.0 https://github.com/PRSpec/PRSpec.git prspec-2.0.0 || exit 1
+test "$(git -C prspec-2.0.0 rev-parse HEAD)" = 0344cd5f198822068cb18820a6b2f1bf957b486d || exit 1
+base=https://github.com/PRSpec/PRSpec/releases/download/v2.0.0
+curl --fail --location --remote-name "$base/prspec-2.0.0-py3-none-any.whl"
+curl --fail --location --remote-name "$base/SHA256SUMS"
+echo "fc788a387a452e2d76882c2bb81528d37919429b7243ac0c3409f6895d8a4bd4  prspec-2.0.0-py3-none-any.whl" | sha256sum -c - || exit 1
+sha256sum -c SHA256SUMS || exit 1
+uv venv --python 3.13.18 .venv
+uv pip sync --python .venv/bin/python --require-hashes --only-binary :all: prspec-2.0.0/requirements.lock
+uv pip install --python .venv/bin/python --no-index --no-deps prspec-2.0.0-py3-none-any.whl
+.venv/bin/prspec --version
+```
+
+For the [public image](https://github.com/PRSpec/PRSpec/pkgs/container/prspec), use the verified digest.
+
+```bash
+docker run --rm ghcr.io/prspec/prspec@sha256:ababea5510f76fd17b11100dd2474ec673fcea38d03e8e2137ac2e372967d1b4 --version
+```
+
+Run `./scripts/demo.sh` inside `prspec-2.0.0` for the [pinned analysis](#one-command-from-a-clean-checkout).
+For a byte comparison use that same tagged checkout. Later README changes affect wheel metadata.
+
 ## Install and reproduce the release wheel
 
 The release target is CPython 3.13.18 on Linux amd64. Other Python versions in CI

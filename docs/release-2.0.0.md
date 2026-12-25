@@ -1,9 +1,18 @@
-# PRSpec 2.0.0 release notes (draft)
+# PRSpec 2.0.0 release notes
 
-This MIT-licensed candidate combines the installed CLI and rulebooks, a non-root
+This MIT-licensed release combines the installed CLI and rulebooks, a non-root
 Linux amd64 container, deterministic EIP-1559 and EIP-4844 witnesses, fork-watch,
 and optional semantic analysis. [Install, run and estimate costs](integration.md).
-The package version stays at 2.0.0. See the [public CI record](../VERIFICATION.md#public-ci) for the tested revision. A release tag and published image remain pending.
+
+The `PRSpec/PRSpec` fork published [v2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) on 25 December 2026 at [`0344cd5f198822068cb18820a6b2f1bf957b486d`](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
+The Python metadata links to the original project. Use the tagged source for wheel reproduction because later README edits change the package metadata.
+
+| Artifact | Immutable reference |
+| --- | --- |
+| [CLI wheel](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/prspec-2.0.0-py3-none-any.whl) · [Checksum file](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/SHA256SUMS) | SHA-256 `fc788a387a452e2d76882c2bb81528d37919429b7243ac0c3409f6895d8a4bd4` |
+| [Linux amd64 image](https://github.com/PRSpec/PRSpec/pkgs/container/prspec) | `ghcr.io/prspec/prspec@sha256:ababea5510f76fd17b11100dd2474ec673fcea38d03e8e2137ac2e372967d1b4` |
+
+[Public CI record](../VERIFICATION.md#public-ci) · [Publication](https://github.com/PRSpec/PRSpec/actions/runs/51777621466) · [Anonymous pull and installation](https://github.com/PRSpec/PRSpec/actions/runs/51777977890) · [Demo evidence](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/DEMO.md)
 
 - The reproducible demo uses pinned Besu and EIP inputs, hashed downloads and
   local CPU inference. No cloud key is needed.
@@ -16,7 +25,7 @@ The package version stays at 2.0.0. See the [public CI record](../VERIFICATION.m
 
 ## Maintainer publication checklist
 
-Keep publication separate from testing. No credentials for model APIs are needed.
+These are the controls used for 2.0.0. Keep that tag and image unchanged. For future releases use a new version and repeat the checks. No model API credentials are needed.
 
 1. With owner approval, use the connected account and confirmed public destination.
    Check packaging URLs if ownership or repository name differs. Review the patch,

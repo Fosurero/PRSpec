@@ -6,7 +6,7 @@ The windows below are **tentative delivery targets** for planning, not binding d
 
 | Milestone | Target window (tentative) | Status |
 | --- | --- | --- |
-| A — Production-ready packaging and docs | Late December 2026 / early January 2027 | In progress |
+| A — Production-ready packaging and docs | Late December 2026 / early January 2027 | Published; reviewer acceptance pending |
 | B — First client onboarding | January–February 2027 | Planned |
 | C — Live pipeline integration and continuous checking | February–March 2027 | Planned |
 | D — Multi-client adoption | March–April 2027 | Planned |
@@ -14,13 +14,13 @@ The windows below are **tentative delivery targets** for planning, not binding d
 
 ## A — Production-ready packaging and docs
 
-- [ ] Publish the CLI and Docker image using pinned, reproducible builds; provide one documented command that completes an analysis from a clean checkout.
-- [x] Publish integration documentation for local models and API-key-based inference, with realistic per-run cost estimates. [Public guide at `b7e11ee`](https://github.com/PRSpec/PRSpec/blob/b7e11ee15c4dbaa869b1abb60503492a33f6cd54/docs/integration.md).
-- [x] Demonstrate successful public CI running PRSpec's own test suite. [Candidate run #2](https://github.com/PRSpec/PRSpec/actions/runs/51736193290) passed all five jobs at `b7e11ee`.
+- [x] Publish the CLI and Docker image using pinned, reproducible builds and provide one documented command that completes an analysis from a clean checkout. [CLI and checksums](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) · [Image and digest](release-2.0.0.md) · [Demo command](https://github.com/PRSpec/PRSpec/blob/v2.0.0/docs/integration.md#one-command-from-a-clean-checkout) · [Demo result](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/DEMO.md).
+- [x] Publish integration documentation for local models and API-key-based inference, with realistic per-run cost estimates. [Tagged guide](https://github.com/PRSpec/PRSpec/blob/v2.0.0/docs/integration.md) · [Cost calculations](https://github.com/PRSpec/PRSpec/blob/v2.0.0/docs/integration.md#per-run-cost).
+- [x] Demonstrate successful public CI running PRSpec's own test suite. [Fork run #4](https://github.com/PRSpec/PRSpec/actions/runs/51776405070) passed all five jobs on [the tagged commit](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
 
-See the [integration guide](integration.md), [verification record](../VERIFICATION.md) and [release checklist](release-2.0.0.md).
-For subsequent commits, check the exact SHA in [PRSpec/PRSpec release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a).
-A tagged CLI, published image digest and reviewer acceptance remain outstanding.
+The project fork `PRSpec/PRSpec` published 2.0.0 from the same commit as [PR #30](https://github.com/Fosurero/PRSpec/pull/30).
+The [independent check](https://github.com/PRSpec/PRSpec/actions/runs/51777977890) pulled the image anonymously by digest, smoke-tested it and installed the workflow wheel in a clean environment.
+The [verification record](../VERIFICATION.md#public-ci) distinguishes the fork runs from upstream CI. **Formal reviewer acceptance is pending.**
 
 ## B — First client onboarding
 

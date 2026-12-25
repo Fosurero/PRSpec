@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 release preparation (unpublished)
+## [2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) · 2026-12-25 · PRSpec/PRSpec fork
 
 - A configured privacy guard stays on even with `PRSPEC_NO_CLOUD=0`. The demo checks
   that its cache is private. Move older shared caches aside before running it again.
@@ -10,9 +10,9 @@
   manual GHCR workflow gated on public CI and a matching tag.
 - Model response validation, local transport isolation and verification usage
   in JSON. Incomplete verification returns exit 20 by default.
-- [Release notes and remaining publication checks](docs/release-2.0.0.md).
+- [Release notes and verification](docs/release-2.0.0.md).
 
-## v2.0.0 (2026-11-10, branch `evidence-pilot`, not yet tagged)
+## 2.0.0 preview (2026-11-10, branch `evidence-pilot`, untagged at the time)
 
 New
 - **Deterministic witnesses** (`prspec witness`, `src/witness.py`, `src/rules/`): EIP constants are

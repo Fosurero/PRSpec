@@ -2,6 +2,29 @@
 
 ## Public CI
 
+### PRSpec 2.0.0 · 25 December 2026
+
+The [project fork release](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) and [PR #30](https://github.com/Fosurero/PRSpec/pull/30) share commit [`0344cd5f198822068cb18820a6b2f1bf957b486d`](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
+[CI #4](https://github.com/PRSpec/PRSpec/actions/runs/51776405070) ran on `PRSpec/PRSpec` main at that SHA. [Fosurero/PRSpec run #43](https://github.com/Fosurero/PRSpec/actions/runs/51775072697) stopped before any steps ran.
+The results below cover the tagged source. This documentation update came later.
+
+| Fork job | Verified result |
+| --- | --- |
+| [Python 3.10.22](https://github.com/PRSpec/PRSpec/actions/runs/51776405070/job/160065465044) | 288 passed, 2 skipped |
+| [Python 3.12.14](https://github.com/PRSpec/PRSpec/actions/runs/51776405070/job/160065464881) | 288 passed, 2 skipped |
+| [Python 3.13.18](https://github.com/PRSpec/PRSpec/actions/runs/51776405070/job/160065464967) | 288 passed, 2 skipped |
+| [Docker](https://github.com/PRSpec/PRSpec/actions/runs/51776405070/job/160065465039) | Smoke test passed as uid 10001 |
+| [Pinned clients](https://github.com/PRSpec/PRSpec/actions/runs/51776405070/job/160065465021) | 34 matches, two unmapped, zero failures or incomplete checks |
+
+The [publisher](https://github.com/PRSpec/PRSpec/actions/runs/51777621466) built the wheel and pushed both image tags.
+A [clean runner](https://github.com/PRSpec/PRSpec/actions/runs/51777977890/job/160070541659) verified the image source and revision after an anonymous pull by digest, ran the smoke test, checked wheel hashes and ran the installed CLI.
+The [release assets](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) matched the reviewed checksums after public download.
+See [immutable references](docs/release-2.0.0.md) and the [local Besu report](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/DEMO.md). The model's one claim appears to be a false positive.
+
+### Earlier candidate runs
+
+[Run #3](https://github.com/PRSpec/PRSpec/actions/runs/51736440769) passed all five jobs at [`9ca0845`](https://github.com/PRSpec/PRSpec/commit/9ca08454c61d9844d97a3b7c91124c197b7c2078) before the merge.
+
 [Candidate run #2](https://github.com/PRSpec/PRSpec/actions/runs/51736193290) passed all five jobs on
 [`PRSpec/PRSpec` at `b7e11ee`](https://github.com/PRSpec/PRSpec/commit/b7e11ee15c4dbaa869b1abb60503492a33f6cd54)
 on `release/milestone-a`. The [integration guide for that revision](https://github.com/PRSpec/PRSpec/blob/b7e11ee15c4dbaa869b1abb60503492a33f6cd54/docs/integration.md)
@@ -20,9 +43,7 @@ covers the separate local model demo, API-key use and estimated costs.
 The three Python jobs each reported 233 passed and two skipped. [Python 3.13 job](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852728467) ·
 [Docker](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852728215) · [witness matrix](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852727922).
 
-For a later revision, open [release-branch runs](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a),
-match the full SHA and check all job conclusions. The [Besu fork demonstration](docs/evidence/2026-11-12/besu-fork-e2e/README.md)
-is a different workflow. These tests establish neither client-team adoption nor publication of the CLI and image.
+The [Besu fork demonstration](docs/evidence/2026-11-12/besu-fork-e2e/README.md) is a separate workflow. It provides no evidence of client-team adoption.
 
 ## November 10, 2026 snapshot
 

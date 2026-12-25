@@ -6,17 +6,17 @@ witnesses where a rule can be checked mechanically, and LLM analysis with advers
 verification where it cannot. Use pinned inputs to make the source evidence reproducible.
 
 <p>
-<a href="https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a"><img src="https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml/badge.svg?branch=release%2Fmilestone-a" alt="PRSpec/PRSpec CI on release/milestone-a"></a>
+<a href="https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml/badge.svg?branch=main" alt="PRSpec/PRSpec fork CI on main"></a>
 <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python 3.10+"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT"></a>
 <img src="https://img.shields.io/badge/version-2.0.0-informational.svg" alt="2.0.0">
 </p>
 
-> **2.0.0 release candidate.** The release tag and registry image are pending.
-> The badge tracks [PRSpec/PRSpec release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a).
-> [Baseline run #1](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed all five jobs at `9da18b7`.
-> For later changes, check the run's commit SHA. [Milestones](docs/milestones.md) ·
-> [Integration and costs](docs/integration.md) · [Release checklist](docs/release-2.0.0.md)
+> **[PRSpec 2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0)** is available from the `PRSpec/PRSpec` project fork.
+> [Download the CLI wheel](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/prspec-2.0.0-py3-none-any.whl) · [SHA-256](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/SHA256SUMS) · [Docker image](https://github.com/PRSpec/PRSpec/pkgs/container/prspec) · [Installation and costs](docs/integration.md#install-the-published-release)
+>
+> The badge follows fork main. [Fork CI #4](https://github.com/PRSpec/PRSpec/actions/runs/51776405070) passed all five jobs on [the tagged source](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
+> [Verification](VERIFICATION.md#public-ci) · [Milestones](docs/milestones.md)
 
 ## Run a pinned analysis
 
@@ -286,7 +286,7 @@ remains available for voluntary contributions.
 
 | Milestone | Tentative delivery target | Status |
 | --- | --- | --- |
-| A — Production-ready packaging and docs | Late Dec 2026 / early Jan 2027 | In progress |
+| A — Production-ready packaging and docs | Late Dec 2026 / early Jan 2027 | Published; reviewer acceptance pending |
 | B — First client onboarding | Jan–Feb 2027 | Planned |
 | C — Live pipeline integration and continuous checking | Feb–Mar 2027 | Planned |
 | D — Multi-client adoption | Mar–Apr 2027 | Planned |

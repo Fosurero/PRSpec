@@ -2,7 +2,9 @@
 
 ## Milestone A
 
-PRSpec 2.0.0 is an untagged release candidate. The [integration guide](docs/integration.md) covers the CLI, Docker, a local model and API-key inference. [Public CI run #1](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed the five baseline jobs at `9da18b7` on `PRSpec/PRSpec`. Check [release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a) for the candidate SHA.
+The `PRSpec/PRSpec` project fork published [PRSpec 2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) from [`0344cd5`](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
+[All five fork CI jobs](https://github.com/PRSpec/PRSpec/actions/runs/51776405070) passed. [Independent verification](https://github.com/PRSpec/PRSpec/actions/runs/51777977890) covered a clean installation and an anonymous container pull.
+See the [integration guide](docs/integration.md), [immutable references](docs/release-2.0.0.md) and [verification record](VERIFICATION.md#public-ci). Formal reviewer acceptance is pending.
 
 The [Besu fork run](docs/evidence/2026-11-12/besu-fork-e2e/README.md) and the [historical replay of PR #5786](pilot/besu/DEMO.md) are separate experiments. Neither establishes client-team adoption. See the [milestone tracker](docs/milestones.md) for outstanding work.
 

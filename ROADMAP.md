@@ -12,7 +12,7 @@ The engineering backlog below includes longer-term ideas beyond those commitment
 | Mutation scoreboard with pre-registered criteria + witness column | `docs/evidence/2026-11-10/scoreboard-dry-run.txt` |
 | Exit policies for incomplete analyses and findings | `tests/test_fail_closed.py`, `tests/test_witness.py` |
 | Local OpenAI-compatible provider + `--no-cloud` guard | `tests/test_v2_providers.py` (real HTTP round trip) |
-| Installable package (works outside checkout) | clean-venv smoke test, CI job |
+| Installed CLI and non-root Docker image | [2.0.0 release](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0), [anonymous pull and clean installation](https://github.com/PRSpec/PRSpec/actions/runs/51777977890) |
 
 ## Work in progress
 
@@ -21,7 +21,6 @@ The engineering backlog below includes longer-term ideas beyond those commitment
 | Gemini live analysis | Upgraded integration (3.8 Flash default, JSON mode, retries, truncation handling, usage metadata), unit-tested; `gemini-live.yml` with a model preference list; one live mutation (M3, 3.6 Flash) | Full scoreboard with sufficient quota, repeated runs and complete usage records |
 | LLM scoreboard, other providers | One full Meta Muse Spark run (6 confirmed / 1 flagged / 3 inconclusive, 0 baseline candidates) | Repeats (n > 1), cost per run including verification, same run on Gemini for comparison |
 | Besu Pilot Kit | [Fork run](docs/evidence/2026-11-12/besu-fork-e2e/README.md), [historical replay](pilot/besu/DEMO.md) and scoreboard | Client-team trial, additional cases and maintainer feedback |
-| Docker image | Non-root build, dependency locks and [smoke test](scripts/docker-smoke.sh) | Approved publication, public digest and anonymous pull check |
 | Fork Watch | Constant-level diff | Prose/algorithm-level change detection; automatic watching of merged spec PRs |
 | Local models | [CPU demo and cost method](docs/integration.md) with a local server and privacy guard | Broader evaluation on documented hardware |
 

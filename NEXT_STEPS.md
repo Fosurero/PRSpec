@@ -1,10 +1,8 @@
 # Next steps
 
-## Release candidate
+## Milestone A evidence
 
-1. Run the [one-command analysis](docs/integration.md) in a clean checkout. Review the witness output and triage the model result.
-2. Match the commit to its [public CI run](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a). Check all three Python jobs, Docker and the witness matrix. A previous run covers only its own commit.
-3. Follow the [publication checklist](docs/release-2.0.0.md) with maintainer approval. Record the wheel checksum, image digest and public guide in the [milestone tracker](docs/milestones.md).
+[PRSpec 2.0.0](docs/release-2.0.0.md) is available from the project fork. Keep the [technical evidence](VERIFICATION.md#public-ci) tied to the tagged commit. Record formal acceptance in the [milestone tracker](docs/milestones.md) only after the designated reviewer confirms it.
 
 ## Evaluation
 
