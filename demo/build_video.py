@@ -170,12 +170,11 @@ def frames(live: Path | None):
 
     out.append((page(
         '<div class="kicker">Try it · MIT licensed</div><h2>One command, no key, your own checkout</h2>'
-        '<div class="term">$ pip install git+https://github.com/Fosurero/PRSpec\n'
-        '$ prspec witness --eip 4844 -t besu=../besu -t nethermind=../nethermind\n'
-        '$ prspec fork-watch --eip 4844 --from &lt;old&gt; --to &lt;new&gt; --check besu=../besu\n'
-        '$ prspec --no-cloud analyze --provider local --eip 1559 --client besu --source-dir ../besu</div>'
+        '<div class="term">$ ./scripts/demo.sh</div>'
+        '<p>Run on Linux x86-64 from the release checkout. See docs/integration.md for prerequisites, '
+        'downloads and the local model. Check the reports in .prspec-demo/output/.</p>'
         '<p>Useful next step for a client team: run it on one PR and tell us whether it saved review time or added noise.</p>'
-        '<p class="small">github.com/Fosurero/PRSpec · roadmap and funding milestones in ROADMAP.md</p>'), 10))
+        '<p class="small">PRSpec · delivery milestones in docs/milestones.md</p>'), 10))
     return out
 
 
@@ -185,10 +184,9 @@ PROVIDER_LABEL = {"gemini": "Gemini", "meta": "Meta Muse", "openai": "OpenAI", "
 def live_frame(live: Path | None) -> str:
     if not live or not (live / "scoreboard" / "scoreboard.json").exists():
         return page('<div class="kicker">Layer 3 · Gemini semantic analysis</div>'
-                    '<h2>Live run: not executed yet</h2>'
-                    '<p>The live experiment runs in GitHub Actions with the repository secret '
-                    '(<span class="mono">.github/workflows/gemini-live.yml</span>). This preliminary cut shows no Gemini numbers, '
-                    'because none exist yet.</p>', "PRELIMINARY CUT · do not share")
+                    '<h2>No live scoreboard included</h2>'
+                    '<p>This cut shows the deterministic checks. To include recorded model results, '
+                    'supply the evidence directory with --live.</p>', "PRELIMINARY CUT · do not share")
     sb = load(live / "scoreboard" / "scoreboard.json")
     probe = {}
     if (live / "probe.json").exists():

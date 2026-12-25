@@ -44,9 +44,7 @@ BANNER = """[cyan]
               help='Privacy guard: refuse any provider except a local/private model server.')
 def cli(no_cloud: bool):
     """PRSpec — check Ethereum client code against EIP specifications."""
-    if no_cloud:
-        os.environ["PRSPEC_NO_CLOUD"] = "1"
-    pass
+    click.get_current_context().meta["no_cloud"] = no_cloud
 
 
 def _analyze_one_file(analyzer, spec_text, file_path, code_content, context):
@@ -63,7 +61,8 @@ class PrivacyGuardError(click.ClickException):
 
 def _enforce_no_cloud(llm_provider, cfg):
     from .analyzer import is_local_url
-    if not cfg.no_cloud:
+    ctx = click.get_current_context(silent=True)
+    if not cfg.no_cloud and not (ctx and ctx.meta.get("no_cloud")):
         return
     if llm_provider != "local":
         raise PrivacyGuardError(
@@ -71,7 +70,7 @@ def _enforce_no_cloud(llm_provider, cfg):
             "Use --provider local with a server on this machine or private network.")
     url = cfg.local_config["base_url"]
     if not is_local_url(url):
-        raise PrivacyGuardError(f"--no-cloud is set but the local base_url {url} is not a "
+        raise PrivacyGuardError("--no-cloud requires a local base_url using a "
                                 "loopback or private address.")
 
 
@@ -299,7 +298,12 @@ def _run_analysis(eip: int, client: str, cfg, llm_provider: str,
 
         results = []
         for future in as_completed(futures):
-            results.append(future.result())
+            result = future.result()
+            result["client_ref"] = ref
+            result["spec_sha256"] = hashlib.sha256(spec_text.encode()).hexdigest()
+            path = futures[future]
+            result["source_sha256"] = {path: hashlib.sha256(code_files[path].encode()).hexdigest()}
+            results.append(result)
             if progress_callback:
                 progress_callback(futures[future])
 
@@ -344,7 +348,7 @@ def _run_analysis(eip: int, client: str, cfg, llm_provider: str,
 @click.option('--config', '-f', default=None, help='Path to config.yaml')
 @click.option('--verify/--no-verify', default=True,
               help='Cross-examine each finding and grade it (extra API calls)')
-@click.option('--verify-rounds', default=2, show_default=True,
+@click.option('--verify-rounds', type=click.IntRange(min=1), default=2, show_default=True,
               help='Independent skeptic passes per finding')
 @click.option('--ref', default=None,
               help='Client git ref to analyse (prefer a full commit SHA); '
@@ -378,6 +382,7 @@ def analyze(eip: int, client: str, provider: Optional[str], output: str,
         # Load configuration
         cfg = Config(config)
         llm_provider = provider if provider else cfg.llm_provider
+        _enforce_no_cloud(llm_provider, cfg)
         formats = [f.strip().lower() for f in output.split(",") if f.strip()]
         unknown = sorted(set(formats) - {"json", "markdown", "md", "html"})
         if not formats or unknown:
@@ -406,12 +411,11 @@ def analyze(eip: int, client: str, provider: Optional[str], output: str,
             click.echo("\n  PRSpec - Ethereum Specification Compliance Checker\n")
             click.echo(f"  EIP: {eip}  |  Client: {client}  |  Provider: {llm_provider}")
 
-        # Get file count for time estimate
+        # Count selected analysis units.
         n_files = len(selected_files) or len(CodeFetcher.CLIENTS.get(client, {}).get("eip_files", {}).get(eip, []))
-        est = f"~{max(1, n_files // 2)}-{n_files} min (parallel)" if n_files > 1 else "~1-2 min"
         units = 1 if multi_file else n_files
         label = (f"Joint analysis of {n_files} files in one model request" if multi_file
-                 else f"Analyzing {n_files} files ({est})")
+                 else f"Analyzing {n_files} file(s)")
 
         def echo_context(code_files, spec_text, errors, combined_bytes):
             click.echo(f"\n  {_context_title(errors, combined_bytes)}")
@@ -489,6 +493,8 @@ def analyze(eip: int, client: str, provider: Optional[str], output: str,
 
         exit_code = _report_outcome(_run_outcome(results, verify), fail_on)
 
+    except click.ClickException:
+        raise
     except Exception as e:
         if RICH_AVAILABLE:
             console.print(f"[red]Error:[/red] {str(e)}")
@@ -517,7 +523,7 @@ def analyze(eip: int, client: str, provider: Optional[str], output: str,
               help='Add an LLM-generated divergence narrative (extra API call)')
 @click.option('--verify/--no-verify', default=False,
               help='Verify each finding before comparing (extra API calls per client)')
-@click.option('--verify-rounds', default=2, show_default=True,
+@click.option('--verify-rounds', type=click.IntRange(min=1), default=2, show_default=True,
               help='Independent skeptic passes per finding')
 @click.option('--fail-on', type=click.Choice(FAIL_ON_CHOICES), default='incomplete',
               show_default=True,
@@ -540,6 +546,7 @@ def diff(eip: int, clients: Optional[str], provider: Optional[str], output: str,
         cfg = Config(config)
         llm_provider = provider if provider else cfg.llm_provider
 
+        _enforce_no_cloud(llm_provider, cfg)
         # Resolve the client list: explicit, or every client that maps this EIP.
         if clients:
             client_list = [c.strip() for c in clients.split(',') if c.strip()]

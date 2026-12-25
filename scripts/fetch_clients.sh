@@ -9,7 +9,13 @@ mkdir -p "$DEST"
 clone() { # name url ref paths...
   local name=$1 url=$2 ref=$3; shift 3
   if [ ! -d "$DEST/$name/.git" ]; then
-    git clone -q --filter=blob:none --no-checkout "$url" "$DEST/$name"
+    if [[ ${PRSPEC_SHALLOW_FETCH:-0} == 1 && $ref =~ ^[0-9a-f]{40}$ ]]; then
+      git init -q "$DEST/$name"
+      git -C "$DEST/$name" remote add origin "$url"
+      git -C "$DEST/$name" fetch -q --no-tags --depth=1 --filter=blob:none origin "$ref"
+    else
+      git clone -q --filter=blob:none --no-checkout "$url" "$DEST/$name"
+    fi
   fi
   git -C "$DEST/$name" sparse-checkout set --no-cone "$@"
   if [ -n "$ref" ]; then git -C "$DEST/$name" checkout -q "$ref"; else git -C "$DEST/$name" checkout -q; fi

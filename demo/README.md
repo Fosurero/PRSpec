@@ -13,13 +13,13 @@ hand, so the video cannot show a result that does not exist in the evidence fold
 ```bash
 pip install playwright        # uses the system chromium if present
 python demo/build_video.py                                             # preliminary cut
-python demo/build_video.py --live docs/evidence/<date>/gemini-live     # final cut
+python demo/build_video.py --live docs/evidence/2026-11-10/meta-live   # recorded Meta run
 ```
 
-| Mode | Output | Gemini frame |
+| Mode | Output | Model frame |
 | --- | --- | --- |
-| no `--live` | `demo/out/prspec-2.0-demo-preliminary.mp4` | says the live run has not happened |
-| `--live DIR` | `demo/out/prspec-2.0-demo.mp4` | model, outcome counts, per-mutation table, tokens from `DIR/scoreboard/scoreboard.json` and `DIR/probe.json` |
+| no `--live` | `demo/out/prspec-2.0-demo-preliminary.mp4` | no live scoreboard included |
+| `--live DIR` | `demo/out/prspec-2.0-demo-meta.mp4` for Meta | recorded outcomes and token counts from `DIR/scoreboard/scoreboard.json`, with probe details when available |
 
 `demo/out/` (frames + MP4) is generated and ignored by Git. Watch the whole MP4 before sharing it.
 
@@ -33,9 +33,9 @@ python demo/build_video.py --live docs/evidence/<date>/gemini-live     # final c
 | 3 | Layer 2, Fork Watch on EIPs commit `2511e0bc` | 10 | `fork-watch-4844-2511e0bc.json` |
 | 4 | Spec-drift replay: today's clients vs the spec before that commit | 11 | `witness-4844-at-2511e0bc-parent.json` |
 | 5 | Besu pilot: 10 pre-registered mutations, witness column | 10 | `scoreboard-dry-run/witness.json` |
-| 6 | Layer 3, live Gemini scoreboard | 12 | `--live DIR` (see above); placeholder text without it |
+| 6 | Layer 3, recorded model scoreboard | 12 | `--live DIR` (see above); placeholder text without it |
 | 7 | Limits, stated plainly | 10 | none (static text) |
-| 8 | Try it: commands | 10 | none (static text) |
+| 8 | Try the pinned analysis | 10 | [Integration guide](../docs/integration.md) |
 
 File names in rows 2–5 are relative to `docs/evidence/2026-11-10/`. Exact durations are in the
 `out.append((..., seconds))` calls in `build_video.py`.

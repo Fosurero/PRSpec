@@ -144,6 +144,7 @@ class FindingVerdict:
     rounds: int
     votes: Dict[str, int] = field(default_factory=dict)
     matched_excerpt: Optional[str] = None
+    calls: List[dict] = field(default_factory=list)
 
     @property
     def is_confirmed(self) -> bool:
@@ -157,6 +158,7 @@ class FindingVerdict:
             "grounding_score": round(self.grounding_score, 3),
             "rounds": self.rounds,
             "votes": self.votes,
+            "calls": self.calls,
             "matched_excerpt": self.matched_excerpt,
         }
 
@@ -194,27 +196,34 @@ class VerificationEngine:
             finding, spec_text, context
         )
         votes = {"confirm": 0, "refute": 0, "unsure": 0}
+        calls = []
         for _ in range(self.rounds):
-            votes[self._one_round(refutation_spec, code_text, context)] += 1
-
-        return self._grade(votes, grounding)
+            vote, call = self._one_round(refutation_spec, code_text, context)
+            votes[vote] += 1
+            calls.append(call)
+        verdict = self._grade(votes, grounding)
+        verdict.calls = calls
+        return verdict
 
     def _one_round(self, refutation_spec: str, code_text: str,
-                   context: dict) -> str:
-        """A single skeptic pass; returns 'confirm' | 'refute' | 'unsure'."""
+                   context: dict) -> tuple[str, dict]:
+        """Metadata and vote for a skeptic pass; returns 'confirm' | 'refute' | 'unsure'."""
         try:
             result = self.analyzer.analyze_compliance(
                 refutation_spec, code_text, context
             )
         except Exception:
-            return "unsure"
+            return "unsure", {"status": "ERROR"}
 
         status = str(getattr(result, "status", "")).upper()
+        call = {"status": status, "meta": getattr(result, "meta", {})}
+        if status in ("ERROR", "UNCERTAIN"):
+            return "unsure", call
         if status in self._CONFIRM_STATUSES or getattr(result, "has_issues", False):
-            return "confirm"
+            return "confirm", call
         if status in self._REFUTE_STATUSES:
-            return "refute"
-        return "unsure"
+            return "refute", call
+        return "unsure", call
 
     def _grade(self, votes: Dict[str, int],
                grounding: GroundingResult) -> FindingVerdict:
@@ -296,6 +305,10 @@ class VerificationEngine:
                 for i in result.get("issues", []) or []
             ]
             result["verification"] = self._result_summary(verdicts)
+            if any(call["status"] == "ERROR" for v in verdicts for call in v["calls"]):
+                result["primary_status"] = result["status"]
+                result["status"] = "ERROR"
+                result["summary"] = "Verification incomplete. " + result.get("summary", "")
         return results
 
     @staticmethod

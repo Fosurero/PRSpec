@@ -2,7 +2,7 @@
 
 PRSpec's five delivery milestones follow the [TheDAO Security Fund initiative](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones).
 
-The windows below are **tentative delivery targets** for planning, not binding deadlines or changes to the grant agreement. They are subject to revision, reviewer availability and client-team coordination. A checked item means its stated criterion has been met and supporting evidence is linked; technical completion and formal acceptance are tracked separately. An unchecked item may already have substantial implementation work behind it.
+The windows below are **tentative delivery targets** for planning, not binding deadlines or changes to the grant agreement. They are subject to revision, reviewer availability and client-team coordination. A check marks a verified technical criterion with linked evidence. Formal acceptance is tracked separately. An unchecked item may already have substantial implementation work behind it.
 
 | Milestone | Target window (tentative) | Status |
 | --- | --- | --- |
@@ -16,9 +16,11 @@ The windows below are **tentative delivery targets** for planning, not binding d
 
 - [ ] Publish the CLI and Docker image using pinned, reproducible builds; provide one documented command that completes an analysis from a clean checkout.
 - [ ] Publish integration documentation for local models and API-key-based inference, with realistic per-run cost estimates.
-- [ ] Demonstrate successful public CI running PRSpec's own test suite.
+- [x] Demonstrate successful public CI running PRSpec's own test suite. [Baseline run #1](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed five jobs at `9da18b7`.
 
-Existing foundations include the [CLI verification record](../VERIFICATION.md) and [deterministic witness evidence](https://github.com/Fosurero/PRSpec/tree/main/docs/evidence/2026-11-10). Final release artifacts, public CI evidence and reviewer acceptance remain pending.
+The [integration guide](integration.md) covers the clean-checkout demo, pinned builds, both provider paths and token-based estimates. See the [verification record](../VERIFICATION.md) and [release checklist](release-2.0.0.md).
+The baseline covers that commit only. Check the exact candidate in [PRSpec/PRSpec release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a).
+A tagged CLI, published image digest and reviewer acceptance remain outstanding.
 
 ## B — First client onboarding
 

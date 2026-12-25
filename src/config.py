@@ -128,11 +128,9 @@ class Config:
 
     @property
     def no_cloud(self) -> bool:
-        """Privacy guard: refuse any provider that sends code off the machine."""
-        env = os.getenv("PRSPEC_NO_CLOUD", "")
-        if env:
-            return env.lower() in ("1", "true", "yes")
-        return bool(self._config.get("llm", {}).get("no_cloud", False))
+        """Either source can enable the guard. Neither can disable the other."""
+        configured = bool(self._config.get("llm", {}).get("no_cloud", False))
+        return configured or os.getenv("PRSPEC_NO_CLOUD", "").strip().lower() in ("1", "true", "yes")
 
     @property
     def openai_config(self) -> Dict[str, Any]:

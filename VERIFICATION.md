@@ -1,8 +1,22 @@
 # Verification record
 
-Every claim in README.md §"Verified results" maps to a command below. Environment of this record:
+## Public CI
+
+[Run #1 on PRSpec/PRSpec](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed all five jobs on
+[`release/milestone-a` at `9da18b7`](https://github.com/PRSpec/PRSpec/commit/9da18b79ce58136361ac583021141852ddecde4b).
+The three Python jobs each reported 233 passed and two skipped. [Python 3.13 job](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852728467) ·
+[Docker](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852728215) · [witness matrix](https://github.com/PRSpec/PRSpec/actions/runs/51710333670/job/159852727922).
+
+This is the baseline. For a later revision, open [release-branch runs](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a),
+match the full SHA and check all job conclusions. The candidate uses pinned client commits
+for its witness matrix. The [Besu fork demonstration](docs/evidence/2026-11-12/besu-fork-e2e/README.md)
+is a different workflow. See [local reproduction](docs/integration.md) for the CLI, wheel and container.
+
+## November 10, 2026 snapshot
+
+The commands below support the README's historical results. The initial environment used
 Linux, Python 3.13, google-genai 3.0.0, openai 3.48.0, ruff (from `.[dev]`), 2026-11-10 UTC.
-No Docker daemon, no `GEMINI_API_KEY`, no GitHub write credentials were available.
+Docker, Gemini credentials and GitHub write access were unavailable during the initial key-free checks. Later probes and pushes are listed separately.
 
 ## Pinned sources
 
@@ -46,7 +60,7 @@ Usage reported: 536 prompt tokens and 1,116 completion tokens; 12.59 s. This sin
 not a benchmark or evidence of production accuracy. A separate connectivity test returned `OK`
 (12 prompt / 16 completion tokens). `pytest -q`: 210 passed, 2 skipped; `ruff check .` clean.
 
-## Live LLM runs, 2026-11-10 (continuation session)
+## Live LLM runs, 2026-11-10
 
 All runs used `scripts/mutation_scoreboard.py` at the pinned Besu `8f01c7a3` and EIPs `542e62eb`, with
 sources from `scripts/fetch_clients.sh` (after the sparse-path fix in `b978857`). Keys came from the
@@ -63,21 +77,21 @@ environment only and were never written to the repository.
 Human review of run 15 (not a tool result): in each of the 10 mutated files, a keyword-matching issue
 describes the injected deviation correctly; M1's was DISPUTED by verification. Cost of run 15 at the
 published Spark prices (1.25 USD/M in, 4.25 USD/M out) is about 0.63 USD for the primary pass. The roughly
-2 verification calls per raised issue are not metered by the script, so the real total is higher.
+two verification calls per raised issue were not metered in that experiment. See [cost estimates and exclusions](docs/integration.md#per-run-cost).
 
 ## GitHub Actions, 2026-11-10
 
 Push `ae66a3e..f3c2f7a` to `evidence-pilot` triggered CI run `42772789938` and Gemini live run
 `42772789877`. Every job failed before its first step with the annotation "The job was not started because
 your account is locked due to a billing issue." No step ran, so the CI, Docker and repository-secret
-results are still unverified.
+results could not be verified from those runs.
 
-## Not verified here (and why)
+## Limits of the November 10 runs
 
-| Item | Why | Where it gets verified |
+| Item | Limitation at the time | Original verification path |
 | --- | --- | --- |
-| Gemini scoreboard numbers | 3.8 Flash 503; free-tier key allows 20 requests/model/day; Actions blocked by billing lock; only M3 run | `.github/workflows/gemini-live.yml` → `docs/evidence/<date>/gemini-live/` |
-| Repository-secret `GEMINI_API_KEY` | Actions jobs refused (billing lock) | `prspec models --probe` step in the same workflow |
+| Gemini scoreboard numbers | 3.8 Flash 503; free-tier key allows 20 requests/model/day; only M3 ran | `.github/workflows/gemini-live.yml` → `docs/evidence/<date>/gemini-live/` |
+| Repository-secret `GEMINI_API_KEY` | Jobs did not start | `prspec models --probe` step in the same workflow |
 | Docker build | no daemon; Actions blocked | `ci.yml` job `docker` |
-| Witness matrix on default branches in Actions | job refused (billing lock); run locally instead (row 16) | `ci.yml` job `witness-live-clients` |
-| Inference quality of any local model | no GPU/model here | ROADMAP C8 |
+| Witness matrix on default branches in Actions | Job did not start. See local result in row 16 | `ci.yml` job `witness-live-clients` |
+| Inference quality of any local model | No model available in that environment | [Local evaluation plan](ROADMAP.md#engineering-backlog) |

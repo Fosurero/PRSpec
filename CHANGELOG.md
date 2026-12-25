@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 release preparation (unpublished)
+
+- A configured privacy guard stays on even with `PRSPEC_NO_CLOUD=0`. The demo checks
+  that its cache is private. Move older shared caches aside before running it again.
+- Publication requires every expected CI job to pass and both GHCR tags to be unused.
+- [Pinned demo, CLI and container integration, cost estimates](docs/integration.md).
+- Hash-locked release dependencies and build tools, offline image smoke test and
+  manual GHCR workflow gated on public CI and a matching tag.
+- Model response validation, local transport isolation and verification usage
+  in JSON. Incomplete verification returns exit 20 by default.
+- [Release notes and remaining publication checks](docs/release-2.0.0.md).
+
 ## v2.0.0 (2026-11-10, branch `evidence-pilot`, not yet tagged)
 
 New

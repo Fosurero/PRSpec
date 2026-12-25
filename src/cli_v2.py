@@ -11,7 +11,7 @@ from typing import Dict, Optional
 import click
 
 from . import witness as W
-from .cli import EXIT_FINDINGS, EXIT_INCOMPLETE, EXIT_OK, cli
+from .cli import EXIT_FINDINGS, EXIT_INCOMPLETE, EXIT_OK, _enforce_no_cloud, cli
 
 
 def _targets(values) -> Dict[str, Path]:
@@ -144,6 +144,7 @@ def models(probe, name_filter):
     from .analyzer import GeminiAnalyzer
     from .config import Config
     cfg = Config()
+    _enforce_no_cloud("gemini", cfg)
     try:
         key = cfg.gemini_api_key
     except ValueError as e:
@@ -152,7 +153,7 @@ def models(probe, name_filter):
     try:
         names = [m for m in an.list_models() if name_filter in m]
     except Exception as e:  # noqa: BLE001
-        raise click.ClickException(f"model listing failed: {type(e).__name__}: {e}")
+        raise click.ClickException(f"model listing failed: {type(e).__name__}")
     for n in names:
         click.echo(n)
     click.echo(f"{len(names)} model(s) matching '{name_filter}'", err=True)
@@ -161,6 +162,6 @@ def models(probe, name_filter):
         try:
             resp = an.generate('Return exactly this JSON: {"ok": true}')
         except Exception as e:  # noqa: BLE001
-            raise click.ClickException(f"probe {probe} failed: {type(e).__name__}: {e}")
+            raise click.ClickException(f"probe {probe} failed: {type(e).__name__}")
         meta = an._response_meta(resp, t)
         click.echo(json.dumps({"probe_model": probe, "text": (resp.text or "")[:80], **meta}))

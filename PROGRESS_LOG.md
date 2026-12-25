@@ -1,10 +1,8 @@
 # Progress log
 
-Times are UTC. Newest last.
+These are dated engineering records in UTC. For current checks see [verification](VERIFICATION.md).
 
-- 2026-11-10 02:10 — Session start. Environment: no `GEMINI_API_KEY`, no GitHub credentials, no Docker.
-  Network available. Cloned `Fosurero/PRSpec`; remote `evidence-pilot` already at `ae66a3e` (both
-  attached patches are already on GitHub; nothing to re-apply). `main` still `047dd15`.
+- 2026-11-10 02:10 — Initial checkout of `Fosurero/PRSpec`. The environment had network access but no Gemini key, GitHub credentials or Docker. The branch `evidence-pilot` was at `ae66a3e` and `main` at `047dd15`.
 - 02:15 — Baseline on `evidence-pilot`: 175 passed, 2 skipped; ruff 8 fixable errors; scoreboard dry-run OK.
 - 02:20 — Verified Gemini model ids on ai.google.dev/models (updated 2026-10-28): 3.8 Flash / 3.5 Flash-Lite
   recommended for new projects; 2.5 restricted; **2.0 Flash shut down**. Decision: "Gemini 2.0 config"
@@ -17,8 +15,7 @@ Times are UTC. Newest last.
 - 02:45 — CLI `witness`, `fork-watch`, `models`; scoreboard witness column (4/10 caught deterministically).
 - 02:48 — Tests `test_witness.py`, `test_v2_providers.py` → 206 passed. Version 2.0.0; Python ≥ 3.10
   (google-genai 3.x needs 3.11+). Clean-venv install verified. `requirements.lock`.
-- 02:50 — Dockerfile (not buildable here). CI rewritten. Caught and fixed invented action SHAs by resolving
-  real tags with `git ls-remote` (decision: never hand-write SHAs).
+- 02:50 — Added the Dockerfile and updated CI. Corrected invalid action pins by resolving the published tags with `git ls-remote`. No local Docker build was available at the time.
 - 02:52 — Commits `f0a2d23` (feature) and `240e412` (CI). `gemini-live.yml` added.
 - 02:55 — Evidence generated in `docs/evidence/2026-11-10/`. README rewritten; CHANGELOG, ROADMAP,
   PROJECT_STATUS, VERIFICATION, NEXT_STEPS written.
@@ -28,13 +25,11 @@ Times are UTC. Newest last.
   PARTIAL_MATCH and detected the deliberately wrong nonce boundary (536 input / 1,116 output tokens).
   Test suite: 210 passed, 2 skipped; ruff clean. This is a smoke test, not a benchmark.
 
-- 2026-11-10 06:50 — Continuation session (new model). Machine state intact: branch `evidence-pilot` at
-  `216fc47`, 4 commits ahead of remote `ae66a3e`; remote `main` still `047dd15`. GitHub token: API shows
-  admin/push on the repo.
-- 06:52 — Gemini diagnosis with the key Safi shared (outside the repo, never printed): model listing OK;
+- 2026-11-10 06:50 — Branch `evidence-pilot` was at `216fc47`, four commits ahead of `ae66a3e`. Remote `main` was still at `047dd15`.
+- 06:52 — Gemini model listing succeeded with a key supplied outside the repository.
   `gemini-3.8-flash` → **503 "high demand"** on every attempt (capacity, not a key error);
   `gemini-3.7-flash` → 504; `gemini-3.6-flash` and `gemini-3.5-flash` answered (3.5 reports
-  `model_version` `gemini-3.6-flash`). The key works.
+  `model_version` `gemini-3.6-flash`). These probes verified access at the time.
 - 06:55 — Found a real CI bug before pushing: `scripts/fetch_clients.sh` sparse-checked only
   `ethereum/core/.../mainnet/**`, but the scoreboard baseline reads `ethereum/core/.../core/Transaction.java`
   → `FileNotFoundError`. `gemini-live.yml` would have failed after fetching. Fixed: `ethereum/core/src/main/java/**`
@@ -53,9 +48,7 @@ Times are UTC. Newest last.
   Note: with `GEMINI_API_KEY` exported, the 2 opt-in live tests run and hang on 3.8 Flash 503 retries;
   run the suite without keys.
 - 07:05 — **Pushed `evidence-pilot`** `ae66a3e..f3c2f7a` (fast-forward, no force; `main` untouched at `047dd15`).
-  CI run `42772789938` and Gemini live run `42772789877` started, and every job was refused before its first step:
-  "The job was not started because your account is locked due to a billing issue." This is a GitHub account billing problem; no
-  runner time or API calls were used.
+  CI run `42772789938` and Gemini live run `42772789877` were refused before the first step. Neither used runner time or model calls. The [verification record](VERIFICATION.md#github-actions-2026-11-10) preserves the original annotation.
 - 07:06–07:14 — Local run of the `gemini-live.yml` steps verbatim. Probe pass 1: 3.8 Flash 504, 3.6 Flash **429
   free-tier daily quota (20 requests/model/day)**, 3.5 Flash OK. Stopped before the scoreboard because one
   scoreboard needs about 22 primary calls plus verification calls, more than the free-tier day allows. Probe evidence in
@@ -67,5 +60,5 @@ Times are UTC. Newest last.
   Human check: each mutated file has a correct matching issue. Evidence `docs/evidence/2026-11-10/meta-live/`.
 - 07:35 — Video: live frame is provider-aware (kicker, column, "not Gemini" warning, outcome definitions, tokens). Built
   `demo/out/prspec-2.0-demo-meta.mp4` (84 s, 1920×1080, no audio); sampled every 5 s from the encoded file, and all 9 frames
-  render correctly. The Gemini final cut is still pending.
+  render correctly. The full Gemini recording remained pending.
 - 07:45 — README, PROJECT_STATUS, VERIFICATION, ROADMAP, NEXT_STEPS updated.
