@@ -30,7 +30,7 @@ llm:
     model: gpt-6.1-sol
     max_tokens: 8192
 
-  # Local / self-hosted (no code leaves your machine). PRSPEC_LOCAL_BASE_URL
+  # Local / self-hosted. Use a trusted loopback server for private code. PRSPEC_LOCAL_BASE_URL
   # and PRSPEC_LOCAL_MODEL override these values.
   local:
     base_url: http://localhost:11434/v1

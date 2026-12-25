@@ -34,9 +34,12 @@ Outputs go to `output/besu-pr5786-rerun/`. This is the original targeted harness
 The CLI also has an opt-in `--multi-file` mode, with repeatable `--file` selection
 from the registry and `--spec-file` for a separately pinned local spec. The
 draft PR workflow uses a joint pass over the full registry and the pinned full
-EIP, not this focused excerpt. It has not been shown to detect this case or
-tested end-to-end in GitHub Actions. See the [pilot kit](README.md).
+EIP. The [November 12 fork run](../../docs/evidence/2026-11-12/besu-fork-e2e/README.md)
+exercised that workflow on a comment-only change. The separate three-file replay used
+the known fix. Detection by the full registry workflow remains unproven.
 
 ## What Besu requested
 
-The [pilot kit](README.md) includes a draft minimal GitHub Actions pair and baseline config for a non-blocking run with an artifact report. It has not been run in Besu CI or independently reviewed. Real PR trials, human false-positive review, EELS/runtime validation, and client-team integration are future work that funding can support; funding does not itself validate this retrospective result.
+The [pilot kit](README.md) provides a non-blocking GitHub Actions workflow pair,
+baseline config and report artifact. An upstream Besu trial, independent review of
+false positives and EELS or runtime validation are still outstanding.

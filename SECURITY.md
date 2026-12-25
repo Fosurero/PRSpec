@@ -26,13 +26,14 @@ If you discover a security vulnerability, please report it responsibly:
 
 ### Data Handling
 - PRSpec fetches publicly available source code from GitHub.
-- Code is sent to the configured LLM provider (Gemini or OpenAI) for analysis.
-- No code or analysis results are stored beyond the local `output/` directory.
+- Model analysis sends selected source and spec text to the configured provider. Verification resends context per finding.
+- Protect reports (including raw responses), logs, `.spec_cache/`, `.code_cache/` and `.prspec-demo/` as sensitive. Never upload them automatically from private runs.
 - No telemetry or analytics are collected.
 
 ### LLM Provider Trust
 - By default, PRSpec uses Google Gemini. Code snippets are sent to Google's API.
-- For sensitive codebases, consider using a local LLM backend (planned for future releases).
+- For private code use `prspec --no-cloud analyze -p local` with a trusted loopback server, explicit `--source-dir` and `--spec-file`, and a trusted config and working directory. See [integration](docs/integration.md).
+- This guard restricts model endpoints. It cannot police forwarding or logging by a server, or disable public source downloads. Use network isolation for stronger guarantees.
 - Review your LLM provider's data handling policies before analyzing private code.
 
 ## Contact

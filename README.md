@@ -3,24 +3,38 @@
 **Spec-to-client evidence for Ethereum execution clients.** PRSpec checks Besu, go-ethereum,
 Nethermind and Reth source code against the EIP text they implement. It uses deterministic
 witnesses where a rule can be checked mechanically, and LLM analysis with adversarial
-verification where it cannot. Each result records the exact spec revision and client commit
-it was produced from.
+verification where it cannot. Use pinned inputs to make the source evidence reproducible.
 
 <p>
+<a href="https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a"><img src="https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml/badge.svg?branch=release%2Fmilestone-a" alt="PRSpec/PRSpec CI on release/milestone-a"></a>
 <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python 3.10+"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT"></a>
 <img src="https://img.shields.io/badge/version-2.0.0-informational.svg" alt="2.0.0">
 </p>
 
-> **Status of 2.0.0 (2026-11-10).** Evidence Pilot is a preliminary build, not a tagged production release.
-> Everything under [Verified results](#verified-results-2026-11-10) was produced by commands you can
-> rerun ([VERIFICATION.md](VERIFICATION.md)). The live Gemini experiment runs in
-> [`gemini-live.yml`](.github/workflows/gemini-live.yml); its results are published in
-> [`docs/evidence/`](docs/evidence/) only after the run has actually happened. As of 2026-11-10 the
-> full scoreboard has run once on **Meta Muse Spark**; the optional Gemini scoreboard is still pending
-> (free-tier quota, and GitHub Actions is blocked by an account billing lock). See
-> [PROJECT_STATUS.md](PROJECT_STATUS.md) for what is done, partial, and planned. On 2026-11-12 the Besu
-> pilot ran end to end on a Besu fork and was recorded live ([details](#end-to-end-run-on-a-besu-fork-2026-11-12)).
+> **2.0.0 release candidate.** The release tag and registry image are pending.
+> The badge tracks [PRSpec/PRSpec release-branch CI](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a).
+> [Baseline run #1](https://github.com/PRSpec/PRSpec/actions/runs/51710333670) passed all five jobs at `9da18b7`.
+> For later changes, check the run's commit SHA. [Milestones](docs/milestones.md) ·
+> [Integration and costs](docs/integration.md) · [Release checklist](docs/release-2.0.0.md)
+
+## Run a pinned analysis
+
+From the root of a clean checkout on Linux x86-64 with Bash, Git, uv, curl, tar,
+sha256sum and the [CPU runtime prerequisites](docs/integration.md), run one command.
+
+```bash
+./scripts/demo.sh
+```
+
+It installs the CLI into an isolated environment, checks three EIP-1559 constants in Besu,
+then runs **one real local model request** on the base-fee rule and LondonFeeMarket.java with `--no-cloud`.
+First use downloads Python, dependencies, source snapshots and about 516 MB of model/server
+assets. No account or cloud model key is required. Inspect `.prspec-demo/output/` for
+witness and analysis reports. The small CPU model exercises integration and can make mistakes.
+For only the deterministic checks use `./scripts/demo.sh --witness-only`.
+
+[Install or build Docker, change providers, interpret exits and reproduce cost estimates](docs/integration.md).
 
 ---
 
@@ -64,8 +78,9 @@ discovery, and the pilot has not run inside `besu-eth/besu`.
 - **It complements, not replaces, existing testing.** EEST and hive test behaviour. PRSpec reads the
   spec and the code *before* a test exists, shows reviewers where to look, and produces candidates
   that a human can turn into tests.
-- **It can run without code leaving your machine.** The deterministic layer needs no model at all. The LLM
-  layer can use a local OpenAI-compatible server, and `--no-cloud` enforces that.
+- **Local review.** Deterministic checks need no model. For private code use a trusted loopback
+  server and local inputs. [The privacy guard](docs/integration.md#local-and-api-key-paths)
+  also permits private-network model servers. It does not block public source downloads.
 
 ## What PRSpec does: three layers
 
@@ -73,7 +88,7 @@ discovery, and the pilot has not run inside `besu-eth/besu`.
 | --- | --- | --- | --- |
 | **Witnesses** (`prspec witness`) | EIP constants and simple derived values (for example `TARGET_BLOB_GAS_PER_BLOCK = target_blobs × GAS_PER_BLOB`) against anchors in client code | No | **Implemented and verified** for EIP-1559 (3 rules) and EIP-4844 (9 rules) on Besu, go-ethereum and Nethermind |
 | **Fork Watch** (`prspec fork-watch`) | Parameter-level diff between two EIP revisions, mapped to rules and to the client files to review | No | **Implemented and verified** on real EIP-4844 history. Prose and algorithm changes are not detected yet |
-| **Semantic analysis** (`prspec analyze`, `prspec diff`) | Logic and missing checks that cannot be reduced to a constant. Spec and code go to an LLM, and every finding is re-examined adversarially and grounded in the quoted spec text | Yes (Gemini, OpenAI, Meta Muse, local, Azure/Claude) | **Implemented.** Gemini 2.0 integration is covered by unit tests. The live run is in [`gemini-live.yml`](.github/workflows/gemini-live.yml) |
+| **Semantic analysis** (`prspec analyze`, `prspec diff`) | Logic and missing checks that cannot be reduced to a constant. Spec and code go to an LLM, with optional adversarial verification and checks against the quoted spec text | Yes (Gemini, OpenAI, Meta Muse, local, Azure/Claude) | **Implemented.** Unit tests cover Gemini. The optional live experiment is configured in [`gemini-live.yml`](.github/workflows/gemini-live.yml) |
 
 Executable witnesses (EEST-format tests checked against the EELS reference before they touch a
 client) are **planned, not built**. See [ROADMAP.md](ROADMAP.md).
@@ -82,7 +97,7 @@ client) are **planned, not built**. See [ROADMAP.md](ROADMAP.md).
 
 ## Verified results (2026-11-10)
 
-All of the following are deterministic and key-free. Raw outputs are in
+Items 1–4 cover key-free checks. Items 5–6 describe historical model calls. Raw outputs are in
 [`docs/evidence/2026-11-10/`](docs/evidence/2026-11-10/).
 
 **1. Cross-client witness matrix.** Spec `ethereum/EIPs@542e62eb`. Clients: Besu `8f01c7a3`,
@@ -107,97 +122,33 @@ pre-registered in [`pilot/besu/mutations.yaml`](pilot/besu/mutations.yaml) and i
 Besu `8f01c7a3`. Witnesses catch **4 of 10** (M1, M2, M7 and M8, all constant changes) with file and
 line. The other 6 are logic changes (a removed `max(1, …)`, rounding, an off-by-one in
 `fake_exponential`, a flipped sign, the fork-block base fee and the excess-blob-gas formula). No
-constant check can see those, so they are what the Gemini layer is measured on.
+constant check can detect those logic changes. The model scoreboard evaluates them separately.
 [Output](docs/evidence/2026-11-10/scoreboard-dry-run.txt)
 
-**4. Engineering checks.** There are 210 passing tests (2 skipped because they need a key) and ruff is
-clean. A clean install outside the checkout gives `prspec --version` → `2.0.0`. A real HTTP round trip
+**4. Engineering checks.** On November 10, 210 tests passed and two key-dependent tests were skipped. Ruff passed. A clean install outside the checkout gives `prspec --version` → `2.0.0`. A real HTTP round trip
 to a local OpenAI-compatible server passes, and so do the `--no-cloud` guard and the Gemini fail-closed
 handling for truncated, blocked, empty and transient-error responses.
 
 **5. Besu mutation scoreboard, LLM column, Meta Muse Spark (one run, not Gemini).** All 10 pre-registered
-mutations, `muse-spark-1.3`, verification 2 rounds, 1 run, executed on the maintainer's agent machine with
+mutations, `muse-spark-1.3`, verification 2 rounds, 1 run, executed locally with
 the same script and pinned commits as the workflow. Pre-registered outcome: **6 confirmed, 1 flagged,
 3 inconclusive, 0 missed, 0 errors**. Inconclusive (M4, M8, M10) means the clean baseline already raised a
 keyword-matching issue, so the rule does not count the hit. On clean Besu the model raised 33 issues in
 12 files and verification refuted all 33, so there are 0 confirmed baseline false-positive candidates.
-Primary-pass tokens: 226,847 in / 82,430 out (verification calls are not metered by the script yet).
+Primary-pass tokens: 226,847 in / 82,430 out (those historical reports lack verification usage).
 Wall time 916 s. Human note, separate from the tool result: in each of the 10 mutated files, a matching
 issue describes the injected deviation correctly. n = 1 run on one commit, so this is not a detection rate.
 [Scoreboard](docs/evidence/2026-11-10/meta-live/scoreboard/scoreboard.md)
 
-**6. Gemini, so far.** The key works (`gemini-3.6-flash` and `gemini-3.5-flash` answer). `gemini-3.8-flash`
+**6. Gemini probes.** Both `gemini-3.6-flash` and `gemini-3.5-flash` answered. `gemini-3.8-flash`
 returned 503 "high demand" on every probe on 2026-11-10. A one-mutation smoke run (M3, `gemini-3.6-flash`,
 verify 2 rounds) gave **confirmed**, with 2 baseline issue candidates that still need hand triage
-([evidence](docs/evidence/2026-11-10/gemini-local-smoke-M3/scoreboard.md)). The full run cannot finish on the
-current key: it is on the free tier, with 20 requests per day per model, and one scoreboard needs about
+([evidence](docs/evidence/2026-11-10/gemini-local-smoke-M3/scoreboard.md)). The full run could not finish with the
+then-current free tier, with 20 requests per day per model, and one scoreboard needs about
 22 primary calls plus about 2 verification calls per raised issue.
 
-**Not verified yet:** the Gemini scoreboard; CI on GitHub (every job of the 2026-11-10 push was refused
-before starting: "account is locked due to a billing issue"); the Docker build, which no Docker daemon was
-available to test; a run inside Besu's own CI; and inference against a real local model.
-
----
-
-## Quick start
-
-```bash
-git clone https://github.com/Fosurero/PRSpec && cd PRSpec
-python -m venv .venv && . .venv/bin/activate
-pip install .
-
-# Deterministic, no key: fetch pinned client sources and run the witness matrix
-scripts/fetch_clients.sh ../clients 8f01c7a3200780b00163ab76d544e0ef6646da41 "" "" 542e62eb129517130b7facc52bbb9a1f333c711e
-prspec witness --eip 4844 -t besu=../clients/besu -t go-ethereum=../clients/go-ethereum \
-  -t nethermind=../clients/nethermind --eips-dir ../clients/EIPs
-
-# Impact card for a real EIP-4844 spec change
-prspec fork-watch --eip 4844 --from 2511e0bc^ --to 2511e0bc --eips-dir ../clients/EIPs \
-  --check besu=../clients/besu
-
-# Semantic analysis with Gemini (key from https://aistudio.google.com/apikey)
-export GEMINI_API_KEY=...            # never commit it
-prspec models --probe gemini-3.8-flash
-prspec analyze --eip 1559 --client besu --source-dir ../clients/besu --output json,markdown,html
-```
-
-### Docker
-
-```bash
-docker build -t prspec:2.0.0 .
-docker run --rm -v "$PWD/../clients:/src:ro" prspec:2.0.0 \
-  witness --eip 1559 -t besu=/src/besu --eips-dir /src/EIPs
-docker run --rm -e GEMINI_API_KEY -v "$PWD/../clients/besu:/src/besu:ro" prspec:2.0.0 \
-  analyze --eip 1559 --client besu --source-dir /src/besu
-```
-
-The image runs as a non-root user (uid 10001) and contains no secrets. The key is passed at run time.
-
-### Meta Muse (optional cloud provider)
-
-Set `MODEL_API_KEY` securely in your environment and run:
-
-```bash
-prspec analyze --provider meta --eip 1559 --client besu --source-dir ../clients/besu
-```
-
-The default model is `muse-spark-1.3`; override it using `META_MODEL` or the
-`meta` section of `config.yaml`. Spec and source code are sent to Meta and
-usage may be billed. Never commit API keys. `--no-cloud` blocks this provider.
-Meta supports the OpenAI-compatible Chat Completions endpoint and JSON Schema
-responses: https://dev.meta.ai/docs/structured-output.
-
-### Fully local: no code leaves your machine
-
-```bash
-ollama serve & ollama pull qwen3-coder:30b        # or vLLM / llama.cpp / LM Studio
-export PRSPEC_LOCAL_BASE_URL=http://127.0.0.1:11434/v1 PRSPEC_LOCAL_MODEL=qwen3-coder:30b
-prspec --no-cloud analyze --provider local --eip 1559 --client besu --source-dir ../clients/besu
-```
-
-With `--no-cloud`, PRSpec refuses Gemini, OpenAI, Meta and Azure. It also refuses a "local" URL that is not a
-loopback or private address. Whether a given open-weights model is *good enough* has not been measured
-yet. The transport is tested; the quality is not.
+The optional full Gemini scoreboard remains unverified. The [November verification record](VERIFICATION.md)
+covers those experiments separately from PRSpec's automated test suite.
 
 ---
 
@@ -207,14 +158,13 @@ yet. The transport is tested; the quality is not.
 | --- | --- | --- |
 | `prspec witness --eip N -t CLIENT=DIR …` | Deterministic witness matrix | 0 match · 10 mismatch · 20 incomplete |
 | `prspec fork-watch --eip N --from A --to B [--check CLIENT=DIR]` | Spec-change impact card | 0 · 10 a checked client disagrees · 20 incomplete |
-| `prspec analyze --eip N --client C [--source-dir D \| --ref SHA]` | LLM analysis + verification. `--output json,markdown,html` writes all three from one request; reports carry code commit, spec SHA-256, model version, tokens and latency | 0 · 10 findings (`--fail-on findings`) · 20 incomplete · 1 tool error |
+| `prspec analyze --eip N --client C [--source-dir D \| --ref SHA]` | LLM analysis + verification. `--output json,markdown,html` writes three formats from one analysis. JSON includes the supplied ref, text hashes and provider metadata when available | 0 · 10 findings (`--fail-on findings`) · 20 incomplete · 1 tool error |
 | `prspec diff --eip N --clients a,b,c` | Cross-client comparison of LLM results | as `analyze` |
 | `prspec models [--probe MODEL]` | Models visible to `GEMINI_API_KEY`, with a one-request probe | |
-| `prspec --no-cloud …` | Privacy guard for any command | |
+| `prspec --no-cloud …` | Restrict model destinations. Public source retrieval is separate | |
 | `prspec list-eips`, `list-files`, `fetch-spec`, `check-config`, `clear-cache` | Registry and config helpers | |
 
-An incomplete run always takes precedence over a findings or clean exit code: a partial analysis
-can never look clean.
+Incompleteness takes precedence over findings. Avoid `--fail-on never` in CI because it suppresses both exit codes.
 
 ### Configuration
 
@@ -244,9 +194,9 @@ unreleased client code through the free tier; use the paid tier or `--provider l
 ## CI integration
 
 - **This repository** ([`ci.yml`](.github/workflows/ci.yml)) runs lint, tests on Python 3.10, 3.12
-  and 3.13, an install outside the checkout, a Docker build and smoke test, and the key-free witness
-  matrix against Besu, go-ethereum and Nethermind at their default branches. If a client moves a
-  constant or changes a value, the job fails with the file and line.
+  and 3.13, a CLI check outside the checkout, a Docker build and smoke test, and the key-free witness
+  matrix against Besu, go-ethereum and Nethermind at pinned commits. The matrix checks those revisions.
+  It does not monitor the clients' default branches.
 - **Besu pilot kit** ([`pilot/besu/`](pilot/besu/README.md)) is a read-only, non-blocking workflow pair
   for a client repository. The PR job has no secrets; the LLM job runs from `workflow_run`. It also has a
   baseline config pinned to model and commit, a policy-vs-consensus suppression list, and the mutation
@@ -277,7 +227,7 @@ Limits, stated plainly:
   and those are not modelled yet.
 - LLM findings are candidates for human review. The verification score is an internal vote, not a
   probability.
-- No detection rate, false-positive rate or cost is claimed. One Meta Muse run (n = 1) is published as
+- Detection and false-positive rates remain unknown. [Cost estimates](docs/integration.md#per-run-cost) use recorded tokens and dated list prices. One Meta Muse run (n = 1) is published as
   evidence, and the Gemini scoreboard has not run yet.
 
 ---
@@ -314,24 +264,36 @@ project. [SpecTrum](https://arxiv.org/pdf/2608.17738) reports consensus-layer di
 Asia 2026. PRSpec's focus is narrower and complementary: pinned, reproducible spec-to-code evidence for
 execution clients, with a deterministic layer that does not depend on a model.
 
-## Reproducing the demo
+## Reproducing the historical demo video
 
-See [`demo/README.md`](demo/README.md). It contains the exact commands and the video storyboard, and
-explains how each frame maps to a raw artifact.
+See [`demo/README.md`](demo/README.md). It documents the video build and the raw evidence behind each result. The current final slide points to the pinned CLI demo.
 
 ## Roadmap and support
 
-[ROADMAP.md](ROADMAP.md) separates what is implemented, what is partial, and what is proposed and
-worth funding. The proposed work includes executable EEST witnesses verified against EELS, a spec-PR
-watcher that posts impact cards, fork-aware blob schedules, a policy atlas, and Reth anchors.
+[ROADMAP.md](ROADMAP.md) separates implemented features, work in progress, and planned work.
+The roadmap includes executable EEST witnesses verified against EELS, a spec-PR watcher that posts
+impact cards, fork-aware blob schedules, a policy atlas, and Reth anchors.
 
-PRSpec is MIT-licensed and maintained by one developer. The milestone-based
+PRSpec is MIT-licensed and maintained by one developer. The
 [TheDAO Security Fund initiative](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients)
-and the [Giveth project](https://giveth.io/project/prspec-automated-eip-compliance-checker-for-ethereum)
-fund the roadmap. A pledge is collected only under the fund's stated conditions, and backing is not
-an endorsement of results. Technical evaluation and any security disclosure stay independent of
-funding. Suspected live vulnerabilities go through each client's private disclosure channel
-([SECURITY.md](SECURITY.md)).
+was selected for milestone-based funding, with a matching pledge from the Ethereum Foundation.
+Technical evaluation and security disclosure remain independent of funding. Suspected live
+vulnerabilities go through each client's private disclosure channel ([SECURITY.md](SECURITY.md)).
+The [Giveth project](https://giveth.io/project/prspec-automated-eip-compliance-checker-for-ethereum)
+remains available for voluntary contributions.
+
+### Grant milestone progress
+
+| Milestone | Tentative delivery target | Status |
+| --- | --- | --- |
+| A — Production-ready packaging and docs | Late Dec 2026 / early Jan 2027 | In progress |
+| B — First client onboarding | Jan–Feb 2027 | Planned |
+| C — Live pipeline integration and continuous checking | Feb–Mar 2027 | Planned |
+| D — Multi-client adoption | Mar–Apr 2027 | Planned |
+| E — Majority client adoption | May–Jun 2027 | Planned |
+
+See the [milestone tracker](docs/milestones.md) for the full checklist and evidence.
+These are planning estimates, subject to change and reviewer/client coordination, not contractual deadlines.
 
 The most useful contribution from a client team is technical: run the witness matrix or the pilot
 on one PR, and tell us whether it saved review time or added noise.
@@ -340,7 +302,7 @@ on one PR, and tell us whether it saved review time or added noise.
 
 ```bash
 pip install -e ".[dev]"
-ruff check . && python -m pytest -q
+ruff check . && env -u GEMINI_API_KEY PYTHON_DOTENV_DISABLED=1 python -m pytest -q
 ```
 
 Layout: `src/` holds the CLI, analyzers, fetchers, witness engine and rulebooks (`src/rules/`).
@@ -350,4 +312,4 @@ Layout: `src/` holds the CLI, analyzers, fetchers, witness engine and rulebooks 
 
 ## License
 
-MIT. [Fosurero/PRSpec](https://github.com/Fosurero/PRSpec)
+MIT. [License](LICENSE) · [Original repository](https://github.com/Fosurero/PRSpec)

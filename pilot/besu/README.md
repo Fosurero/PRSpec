@@ -16,7 +16,7 @@ It never blocks a PR, and you can remove it by deleting two files.
    - checks out the PR's Java files **as text** (nothing from the PR is built or executed),
    - installs PRSpec from a pinned commit (not from the PR),
    - checks out the EIP text at a pinned commit and analyzes the mapped files
-     jointly, one model call per touched EIP, with verification **off**,
+     jointly, with verification **off** and fallback to the next configured model if needed,
    - writes JSON, Markdown and HTML reports to the `prspec-report` artifact and a summary,
    - does not comment on or modify the PR.
 
@@ -25,7 +25,7 @@ The job has `continue-on-error: true` and is not a required check.
 ## Data path
 
 Only the mapped source files (listed in `src/code_fetcher.py`, Besu section) and the
-pinned EIP text are sent to Meta. JSON records selected paths and SHA-256 hashes
+pinned EIP text are submitted for analysis. The workflow tries Gemini 3.8 Flash, Gemini 3.6 Flash and then Meta Muse Wonder, skipping providers without a key. A retry or fallback may send the inputs again. Approve each configured destination before enabling the workflow. JSON records selected paths and SHA-256 hashes
 of each source and specification; response token counts appear when returned.
 The configured model and API endpoint are written in the workflow and
 `prspec.besu.yaml`. The joint input is limited to 160,000 UTF-8 bytes of
@@ -49,7 +49,7 @@ package installation and source retrieval also use network services.
    `.github/workflows/` on its default branch. Do not install on Besu without
    maintainer approval.
 2. Review the pinned `PRSPEC_COMMIT` and the model configuration in the workflow.
-3. Add your own Meta API key as a repository secret `PRSPEC_META_API_KEY`.
+3. Set only approved secrets, `GEMINI_API_KEY` for Gemini or `PRSPEC_META_API_KEY` for Meta. Both are needed to allow cross-provider fallback.
 
 Opt-out: delete the two files, or disable the workflow in the Actions tab.
 
@@ -91,12 +91,12 @@ For the real historical Besu PR replay and its limits, see [Besu demo guide](DEM
   was not mapped before; it is now.
 - Policy vs consensus: txpool / RPC policy choices (e.g. #10714, #10715) are not spec
   deviations. Please tell us when a finding falls in that bucket so we can suppress the class.
-- Cost and latency per PR are reported by the scoreboard run; we will not quote numbers before then.
+- [Historical token costs](../../docs/integration.md#per-run-cost) cover specific requests. Actual cost and latency depend on file selection, provider, retries and fallback.
 
-## Important status
+## Validation status
 
-The workflow remains a draft, not yet tested end-to-end in GitHub Actions or
-Besu CI. The generic joint pass is not proven to detect historical PR #5786;
-that focused experiment used a selected rule and three files. HTML/JSON/Markdown
-reports and workflow behavior must be validated before trial. The HTML
-confidence field is a model-reported value, **not** a calibrated probability.
+The [November 12 fork run](../../docs/evidence/2026-11-12/besu-fork-e2e/README.md)
+exercised the workflow in GitHub Actions on a comment-only PR. Upstream Besu has not
+adopted the workflow. The separate historical replay of PR #5786 used three files.
+The full-registry pass has yet to demonstrate detection of that case. Treat the
+HTML confidence field as a model-reported score, with no probability calibration.

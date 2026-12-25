@@ -1,31 +1,31 @@
 # PRSpec roadmap
 
-Legend: **A** = implemented and verified · **B** = partially implemented · **C** = proposed and worth funding.
-Nothing in column C exists today.
+The [milestone tracker](docs/milestones.md) lists the five delivery criteria, tentative dates and evidence.
+The engineering backlog below includes longer-term ideas beyond those commitments.
 
-## A. Implemented and verified (2.0.0)
+## Implemented and verified
 
 | Capability | Evidence |
 | --- | --- |
 | Deterministic witnesses, EIP-1559 + EIP-4844, Besu/Geth/Nethermind | `docs/evidence/2026-11-10/witness-*.md`, `tests/test_witness.py` |
 | Fork Watch parameter diff + impact card | `docs/evidence/2026-11-10/fork-watch-4844-2511e0bc.md` |
 | Mutation scoreboard with pre-registered criteria + witness column | `docs/evidence/2026-11-10/scoreboard-dry-run.txt` |
-| Fail-closed exit codes (0/10/20/1) everywhere | `tests/test_fail_closed.py`, `tests/test_witness.py` |
+| Exit policies for incomplete analyses and findings | `tests/test_fail_closed.py`, `tests/test_witness.py` |
 | Local OpenAI-compatible provider + `--no-cloud` guard | `tests/test_v2_providers.py` (real HTTP round trip) |
 | Installable package (works outside checkout) | clean-venv smoke test, CI job |
 
-## B. Partially implemented
+## Work in progress
 
 | Capability | What exists | What is missing |
 | --- | --- | --- |
-| Gemini 2.0 live analysis | Upgraded integration (3.8 Flash default, JSON mode, retries, truncation handling, usage metadata), unit-tested; `gemini-live.yml` with a model preference list; one live mutation (M3, 3.6 Flash) | Full scoreboard (needs a paid-tier key or several days of free quota); repeated runs; token metering of verification calls |
+| Gemini live analysis | Upgraded integration (3.8 Flash default, JSON mode, retries, truncation handling, usage metadata), unit-tested; `gemini-live.yml` with a model preference list; one live mutation (M3, 3.6 Flash) | Full scoreboard with sufficient quota, repeated runs and complete usage records |
 | LLM scoreboard, other providers | One full Meta Muse Spark run (6 confirmed / 1 flagged / 3 inconclusive, 0 baseline candidates) | Repeats (n > 1), cost per run including verification, same run on Gemini for comparison |
-| Besu Pilot Kit | Read-only workflow pair, pinned config, suppression list, scoreboard | Run inside a Besu fork/PR; replay of 3–5 historical Besu PRs; maintainer feedback |
-| Docker image | Non-root Dockerfile + lock file; CI build + smoke test | Image not built locally (no daemon); not published to a registry |
+| Besu Pilot Kit | [Fork run](docs/evidence/2026-11-12/besu-fork-e2e/README.md), [historical replay](pilot/besu/DEMO.md) and scoreboard | Client-team trial, additional cases and maintainer feedback |
+| Docker image | Non-root build, dependency locks and [smoke test](scripts/docker-smoke.sh) | Approved publication, public digest and anonymous pull check |
 | Fork Watch | Constant-level diff | Prose/algorithm-level change detection; automatic watching of merged spec PRs |
-| Local models | Transport + privacy guard | A measured run with an open-weights model; hardware/cost notes |
+| Local models | [CPU demo and cost method](docs/integration.md) with a local server and privacy guard | Broader evaluation on documented hardware |
 
-## C. Proposed and worth funding
+## Engineering backlog
 
 Ordered by value to client teams, each with a concrete acceptance test.
 
@@ -51,13 +51,5 @@ Ordered by value to client teams, each with a concrete acceptance test.
 8. **Local-model evaluation.** Same scoreboard, same budget, open-weights models on documented hardware;
    publish accuracy, false positives, time and cost side by side with Gemini.
 
-## Funding-relevant milestones (maps to the TheDAO initiative)
-
-| Milestone | Deliverable | Evidence of acceptance |
-| --- | --- | --- |
-| M0 (done in 2.0.0) | Witness + Fork Watch + fail-closed CLI + pilot kit | This repository, `VERIFICATION.md` |
-| M1 | Gemini live scoreboard published with raw outputs; Docker image published | `docs/evidence/<date>/`, image digest |
-| M2 | Executable witnesses (item 1) for EIP-4844/7691 | EELS-pass logs, client run logs |
-| M3 | One client team piloting PR-level CI (item 4) | Public statement or issue from the team |
-| M4 | Spec-PR watcher for Hegotá (item 2), 1 month of cards | Card archive + noise report |
-| M5 | Third client + fork-aware schedules (item 3) | Witness matrix across 3 clients for every active fork |
+The earlier M0–M5 engineering outline is preserved in the [November roadmap](https://github.com/Fosurero/PRSpec/blob/6af5271908cf9a8bfe6e74f1d6b776009d531011/ROADMAP.md).
+Use [milestones A–E](docs/milestones.md) to track delivery.

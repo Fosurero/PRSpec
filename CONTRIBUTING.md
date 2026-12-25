@@ -8,9 +8,9 @@ Thank you for your interest in contributing to PRSpec! This project aims to impr
 2. Create a virtual environment and install dependencies:
    ```bash
    python -m venv venv && source venv/bin/activate
-   pip install -r requirements.txt
+   python -m pip install -e '.[dev]'
    ```
-3. Copy `.env.example` to `.env` and add your API key.
+3. Use a key-free test environment. Unset `GEMINI_API_KEY` and set `PYTHON_DOTENV_DISABLED=1` to skip the opt-in live tests. See [integration](docs/integration.md) for local and cloud inference.
 4. Run the test suite to make sure everything works:
    ```bash
    python -m pytest tests/ -v
@@ -52,7 +52,7 @@ Thank you for your interest in contributing to PRSpec! This project aims to impr
 
 ## Code Style
 
-- Python 3.9+ compatible.
+- Python 3.10+ compatible.
 - Type hints on all public methods.
 - Docstrings on all classes and public methods.
 - No unnecessary dependencies.

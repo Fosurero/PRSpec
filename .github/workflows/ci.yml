@@ -11,11 +11,12 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.12", "3.13"]
+        python-version: ["3.10.22", "3.12.14", "3.13.18"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,8 +26,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install
         run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          if [[ "${{ matrix.python-version }}" == "3.13.18" ]]; then
+            python -m pip install --require-hashes --only-binary=:all: -r requirements-build.lock -r requirements.lock
+            python -m pip install --no-build-isolation --no-deps --no-index .
+            python -m pip install pytest ruff
+          else
+            python -m pip install ".[dev]"
+          fi
+          python -m pip check
       - name: Lint
         run: ruff check .
       - name: Tests
@@ -36,13 +43,18 @@ jobs:
         # missing package data (default config, witness rulebooks).
         run: |
           python -m venv "$RUNNER_TEMP/clean"
-          "$RUNNER_TEMP/clean/bin/pip" install .
+          if [[ "${{ matrix.python-version }}" == "3.13.18" ]]; then
+            "$RUNNER_TEMP/clean/bin/pip" install --require-hashes --only-binary=:all: -r requirements-build.lock -r requirements.lock
+            "$RUNNER_TEMP/clean/bin/pip" install --no-build-isolation --no-deps --no-index .
+          else
+            "$RUNNER_TEMP/clean/bin/pip" install .
+          fi
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/clean/bin/prspec" --version
           "$RUNNER_TEMP/clean/bin/prspec" witness --eip 4844 --list
 
   docker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,31 +63,34 @@ jobs:
         run: docker build -t prspec:ci .
       - name: Smoke test (non-root, no secrets)
         run: |
-          docker run --rm prspec:ci --version
-          test "$(docker run --rm --entrypoint id prspec:ci -u)" = "10001"
-          docker run --rm prspec:ci witness --eip 1559 --list
+          scripts/docker-smoke.sh prspec:ci
 
-  witness-live-clients:
-    # Deterministic, key-free check of real client code: the EIP-1559/4844
-    # witness matrix for Besu, Geth and Nethermind at their current default
-    # branches. Fails (exit 10/20) if a constant drifts or an anchor moves.
-    runs-on: ubuntu-latest
+  witness-pinned-clients:
+    # Exercise both rulebooks at their reviewed revisions, independent of upstream drift.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.13"
-      - run: pip install .
+          python-version: "3.13.18"
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-build.lock -r requirements.lock
+          python -m pip install --no-build-isolation --no-deps --no-index .
       - name: Sparse-clone clients and EIPs
-        run: scripts/fetch_clients.sh "$RUNNER_TEMP/clients"
+        run: |
+          PRSPEC_SHALLOW_FETCH=1 scripts/fetch_clients.sh "$RUNNER_TEMP/clients" \
+            8f01c7a3200780b00163ab76d544e0ef6646da41 \
+            c863eecbddb2c9db2cd2f07bb1db80740d75a5b3 \
+            8ba0b6d05ea0b036524658f5ba1b6d14afd8f20e \
+            542e62eb129517130b7facc52bbb9a1f333c711e
       - name: Witness matrix
         run: |
           C="$RUNNER_TEMP/clients"
           for eip in 1559 4844; do
             prspec witness --eip $eip -t besu=$C/besu -t go-ethereum=$C/go-ethereum \
-              -t nethermind=$C/nethermind --eips-dir $C/EIPs --spec-ref HEAD \
+              -t nethermind=$C/nethermind --eips-dir $C/EIPs \
               --markdown witness-$eip.md --json witness-$eip.json
             cat witness-$eip.md >> "$GITHUB_STEP_SUMMARY"
           done

@@ -1,0 +1,10 @@
+# Local CPU demonstration only. The server constrains structure, never the verdict.
+llm:
+  no_cloud: true
+  local:
+    json_schema: true
+    max_tokens: 2048
+    temperature: 0
+    timeout_s: 900
+analysis:
+  focus_areas: [base_fee_calculation, minimum_base_fee_increase]

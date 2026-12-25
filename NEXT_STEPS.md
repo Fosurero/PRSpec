@@ -1,11 +1,15 @@
 # Next steps
 
-PRSpec Evidence Pilot is a preliminary demonstrator; Meta Muse is a supported provider and the recorded Meta scoreboard can be used independently of Gemini. The paid Meta key does not fix GitHub Actions billing.
+## Release candidate
 
-1. Review [the Besu historical PR walkthrough](pilot/besu/DEMO.md), actual evidence and limits with a maintainer. The draft GitHub Actions integration uses Meta and has not run inside Besu CI; the workflow is not proven to detect the cross-file case.
-2. Unblock GitHub Actions account billing, then run CI and Docker; previous runs were refused before starting. Do not describe them as verified.
-3. Review the 33 raw baseline findings by a human to measure false positives. Repeat experiments, meter verification tokens, and evaluate a real historical Besu case before claiming general performance.
-4. Gemini is optional for a separate comparison, not a prerequisite for the Meta demo. Do not enable its billing or incur extra calls merely to deliver this demo.
-5. No release tag until the owner decides the pilot is ready; owner sends outreach himself. Do not store keys in the repository.
+1. Run the [one-command analysis](docs/integration.md) in a clean checkout. Review the witness output and triage the model result.
+2. Match the commit to its [public CI run](https://github.com/PRSpec/PRSpec/actions/workflows/ci.yml?query=branch%3Arelease%2Fmilestone-a). Check all three Python jobs, Docker and the witness matrix. A previous run covers only its own commit.
+3. Follow the [publication checklist](docs/release-2.0.0.md) with maintainer approval. Record the wheel checksum, image digest and public guide in the [milestone tracker](docs/milestones.md).
 
-Engineering backlog: verification claim identity, EIP pinning in analyze, SARIF, historical-PR replay, executable EEST witnesses verified by EELS, and fork-aware blob schedules.
+## Evaluation
+
+- Review the [Besu fork pilot](docs/evidence/2026-11-12/besu-fork-e2e/README.md) and [historical PR replay](pilot/besu/DEMO.md) with a client maintainer. A trial in a client team's environment still needs their confirmation.
+- Manually triage the 33 baseline candidates from the recorded Meta run. Repeat the experiment and measure verification usage before drawing conclusions about performance or total cost.
+- The optional full Gemini comparison requires sufficient quota. Keep keys outside the repository.
+
+See the [engineering backlog](ROADMAP.md) for executable witnesses, fork-aware schedules and other planned work.

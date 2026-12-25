@@ -158,74 +158,33 @@ Flagged finding under review:
 """
 
     def _parse_json_response(self, response_text: str) -> Dict[str, Any]:
-        """Parse JSON from LLM response, handling markdown code blocks
-        and truncated output from the model."""
+        """Only accept a complete analysis. Never repair truncated output into a pass."""
         text = response_text.strip()
-
-        # Remove markdown code blocks if present
-        if text.startswith("```"):
-            text = re.sub(r'^```(?:json)?\s*\n?', '', text)
-            text = re.sub(r'\n?```\s*$', '', text)
-
-        # Strip surrounding prose — some models wrap JSON in explanation text
-        text = text.strip()
-
+        if text.startswith("```") and text.endswith("```"):
+            text = re.sub(r"^```(?:json)?", "", text[:-3]).strip()
         try:
-            return json.loads(text)
+            data = json.loads(text)
         except json.JSONDecodeError:
-            pass
-
-        # Try to extract the outermost JSON object (greedy)
-        json_match = re.search(r'\{[\s\S]*\}', text)
-        if json_match:
-            try:
-                return json.loads(json_match.group())
-            except json.JSONDecodeError:
-                pass
-
-        # Attempt to repair truncated JSON (common with LLM output limits).
-        brace_start = text.find('{')
-        if brace_start != -1:
-            fragment = text[brace_start:]
-            # Try progressively more aggressive closings
-            for suffix in [
-                '}',
-                '"}',
-                '"]}',
-                '"}]}',
-                '"}}',
-                '"} ]}',
-                '"}],"summary":"Analysis truncated"}',
-                '"}], "summary": "Analysis truncated"}',
-                '"],"summary":"Analysis truncated"}',
-                '"], "summary": "Analysis truncated"}',
-                '"}, "summary": "Analysis truncated"}',
-            ]:
-                try:
-                    return json.loads(fragment + suffix)
-                except json.JSONDecodeError:
-                    continue
-
-            # Last resort: try to find just the first valid JSON object
-            # by scanning closing braces from the end
-            for end in range(len(fragment) - 1, 0, -1):
-                if fragment[end] == '}':
-                    try:
-                        return json.loads(fragment[:end + 1])
-                    except json.JSONDecodeError:
-                        continue
-
-        return {
-            "status": "ERROR",
-            "confidence": 0,
-            "issues": [],
-            "summary": f"Failed to parse response ({len(text)} chars). "
-                       f"The model output may have been truncated."
-        }
+            data = None
+        if (isinstance(data, dict)
+                and data.get("status") in ("FULL_MATCH", "PARTIAL_MATCH", "MISSING", "UNCERTAIN")
+                and type(data.get("confidence")) is int and 0 <= data["confidence"] <= 100
+                and isinstance(data.get("summary"), str)
+                and isinstance(data.get("issues"), list)
+                and all(isinstance(issue, dict) and all(isinstance(v, str) for v in issue.values())
+                        and issue.get("description") and issue.get("severity")
+                        for issue in data["issues"])):
+            if data["status"] == "FULL_MATCH" and data["issues"]:
+                # Preserve candidates and raw_response without endorsing a contradictory match.
+                data["status"] = "UNCERTAIN"
+                data["summary"] = "Model reported FULL_MATCH with findings. Review manually. " + data["summary"]
+            return data
+        return {"status": "ERROR", "confidence": 0, "issues": [],
+                "summary": "Invalid or truncated analysis response."}
 
 
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
-META_RESPONSE_FORMAT = {
+ANALYSIS_RESPONSE_FORMAT = {
     "type": "json_schema",
     "json_schema": {
         "name": "prspec_analysis",
@@ -354,7 +313,7 @@ class GeminiAnalyzer(BaseAnalyzer):
             response = self.generate(prompt)
         except Exception as e:  # noqa: BLE001
             return AnalysisResult(status="ERROR", confidence=0, issues=[],
-                                  summary=f"Gemini analysis failed: {type(e).__name__}: {e}",
+                                  summary=f"Gemini analysis failed: {type(e).__name__}",
                                   meta={"model": self.model_name})
         meta = self._response_meta(response, started)
         meta["model"] = self.model_name
@@ -397,19 +356,23 @@ class GeminiAnalyzer(BaseAnalyzer):
         }
 
 
-LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal", "0.0.0.0"}
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal"}
 
 
 def is_local_url(url: str) -> bool:
     """True if ``url`` points at this machine or a private network address."""
     import ipaddress
     from urllib.parse import urlparse
-    host = (urlparse(url).hostname or "").lower()
-    if host in LOCAL_HOSTS or host.endswith(".local") or host.endswith(".internal"):
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or parsed.username is not None or "\\" in url:
+        return False
+    host = (parsed.hostname or "").lower()
+    if host in LOCAL_HOSTS:
         return True
     try:
         ip = ipaddress.ip_address(host)
-        return ip.is_private or ip.is_loopback
+        return ip.is_loopback or any(ip in ipaddress.ip_network(net)
+                                     for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"))
     except ValueError:
         return False
 
@@ -422,7 +385,8 @@ class OpenAIAnalyzer(BaseAnalyzer):
     def __init__(self, api_key: str, model: str = "gpt-6.1-sol",
                  max_tokens: int = 8192, temperature: Optional[float] = None,
                  base_url: Optional[str] = None, provider_name: str = "openai",
-                 json_mode: bool = True, timeout_s: int = 600, client: Any = None):
+                 json_mode: bool = True, timeout_s: int = 600, client: Any = None,
+                 json_schema: bool = False):
         """Configure the OpenAI(-compatible) client."""
         if client is None:
             try:
@@ -432,6 +396,11 @@ class OpenAIAnalyzer(BaseAnalyzer):
             kwargs: Dict[str, Any] = {"api_key": api_key, "timeout": timeout_s}
             if base_url:
                 kwargs["base_url"] = base_url
+            if provider_name == "local":
+                # A redirect or ambient HTTP proxy must not forward source off-host.
+                from openai import DefaultHttpxClient
+                kwargs["max_retries"] = 0
+                kwargs["http_client"] = DefaultHttpxClient(trust_env=False, follow_redirects=False)
             client = OpenAI(**kwargs)
         self.client = client
         self.model = model
@@ -439,6 +408,7 @@ class OpenAIAnalyzer(BaseAnalyzer):
         self.temperature = temperature
         self.base_url = base_url
         self.provider_name = provider_name
+        self.json_schema = json_schema
         self.json_mode = json_mode
 
     def analyze_compliance(self, spec_text: str, code_text: str,
@@ -461,8 +431,8 @@ class OpenAIAnalyzer(BaseAnalyzer):
             body["max_completion_tokens"] = self.max_tokens
         if self.temperature is not None:
             body["temperature"] = self.temperature
-        if self.provider_name == "meta" and self.json_mode:
-            body["response_format"] = META_RESPONSE_FORMAT
+        if (self.provider_name == "meta" or self.json_schema) and self.json_mode:
+            body["response_format"] = ANALYSIS_RESPONSE_FORMAT
         elif self.json_mode:
             body["response_format"] = {"type": "json_object"}
         started = time.time()
@@ -471,8 +441,10 @@ class OpenAIAnalyzer(BaseAnalyzer):
         except Exception as e:  # noqa: BLE001
             return AnalysisResult(status="ERROR", confidence=0, issues=[],
                                   summary=f"{self.provider_name} analysis failed: "
-                                          f"{type(e).__name__}: {e}",
+                                          f"{type(e).__name__}",
                                   meta={"model": self.model})
+        if not getattr(response, "choices", None):
+            return AnalysisResult("ERROR", 0, [], "Model returned no choices.", meta={"model": self.model})
         choice = response.choices[0]
         text = choice.message.content or ""
         meta: Dict[str, Any] = {"model": self.model, "latency_s": round(time.time() - started, 2),
@@ -488,15 +460,6 @@ class OpenAIAnalyzer(BaseAnalyzer):
                                           f"{meta['finish_reason']}); treated as incomplete.",
                                   raw_response=text, meta=meta)
         result = self._parse_json_response(text)
-        if self.provider_name == "meta" and (
-            result.get("status") not in ("FULL_MATCH", "PARTIAL_MATCH", "MISSING", "UNCERTAIN")
-            or not isinstance(result.get("confidence"), int)
-            or not isinstance(result.get("issues"), list)
-            or not isinstance(result.get("summary"), str)
-        ):
-            return AnalysisResult(status="ERROR", confidence=0, issues=[],
-                                  summary="Meta returned an invalid analysis response.",
-                                  raw_response=text, meta=meta)
         return AnalysisResult(
             status=result.get("status", "UNCERTAIN"),
             confidence=result.get("confidence", 0),
@@ -622,14 +585,20 @@ class AzureAIAnalyzer(BaseAnalyzer):
                 for block in data.get("content", [])
                 if block.get("type") == "text"
             )
+            if data.get("stop_reason") not in (None, "end_turn", "stop_sequence"):
+                return AnalysisResult("ERROR", 0, [], "Azure response incomplete.", raw_response=response_text)
             result = self._parse_json_response(response_text)
+            usage = data.get("usage") or {}
 
             return AnalysisResult(
                 status=result.get("status", "UNCERTAIN"),
                 confidence=result.get("confidence", 0),
                 issues=result.get("issues", []),
                 summary=result.get("summary", ""),
-                raw_response=response_text
+                raw_response=response_text,
+                meta={"model": self.model, "model_version": data.get("model"),
+                      "prompt_token_count": usage.get("input_tokens"),
+                      "candidates_token_count": usage.get("output_tokens")},
             )
 
         except Exception as e:
@@ -637,7 +606,7 @@ class AzureAIAnalyzer(BaseAnalyzer):
                 status="ERROR",
                 confidence=0,
                 issues=[],
-                summary=f"Azure AI analysis failed: {str(e)}"
+                summary=f"Azure AI analysis failed: {type(e).__name__}"
             )
 
     def get_model_info(self) -> Dict[str, Any]:
