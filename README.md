@@ -321,17 +321,17 @@ explains how each frame maps to a raw artifact.
 
 ## Roadmap and support
 
-[ROADMAP.md](ROADMAP.md) separates what is implemented, what is partial, and what is proposed and
-worth funding. The proposed work includes executable EEST witnesses verified against EELS, a spec-PR
-watcher that posts impact cards, fork-aware blob schedules, a policy atlas, and Reth anchors.
+[ROADMAP.md](ROADMAP.md) separates implemented features, work in progress, and planned work.
+The roadmap includes executable EEST witnesses verified against EELS, a spec-PR watcher that posts
+impact cards, fork-aware blob schedules, a policy atlas, and Reth anchors.
 
-PRSpec is MIT-licensed and maintained by one developer. The milestone-based
+PRSpec is MIT-licensed and maintained by one developer. The
 [TheDAO Security Fund initiative](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients)
-and the [Giveth project](https://giveth.io/project/prspec-automated-eip-compliance-checker-for-ethereum)
-fund the roadmap. A pledge is collected only under the fund's stated conditions, and backing is not
-an endorsement of results. Technical evaluation and any security disclosure stay independent of
-funding. Suspected live vulnerabilities go through each client's private disclosure channel
-([SECURITY.md](SECURITY.md)).
+was selected for milestone-based funding, with a matching pledge from the Ethereum Foundation.
+Technical evaluation and security disclosure remain independent of funding. Suspected live
+vulnerabilities go through each client's private disclosure channel ([SECURITY.md](SECURITY.md)).
+The [Giveth project](https://giveth.io/project/prspec-automated-eip-compliance-checker-for-ethereum)
+remains available for voluntary contributions.
 
 The most useful contribution from a client team is technical: run the witness matrix or the pilot
 on one PR, and tell us whether it saved review time or added noise.
