@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "title": "EIP-1559 Compliance Report - besu",
+    "eip_number": 1559,
+    "client": "besu",
+    "timestamp": "2026-12-29T00:25:10.986598",
+    "analyzer": "Local (qwen2.5-coder-0.5b)",
+    "version": "2.0.0"
+  },
+  "summary": {
+    "overall_status": "PARTIAL",
+    "average_confidence": 75,
+    "files_analyzed": 1,
+    "total_issues": 1,
+    "high_severity": 0,
+    "medium_severity": 1,
+    "low_severity": 0,
+    "verification": {
+      "verified": false,
+      "confirmed": 0,
+      "disputed": 0,
+      "refuted": 0
+    }
+  },
+  "results": [
+    {
+      "file_name": "Multi-file context",
+      "source_files": [
+        "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/feemarket/LondonFeeMarket.java"
+      ],
+      "client_ref": "8f01c7a3200780b00163ab76d544e0ef6646da41",
+      "source_sha256": {
+        "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/feemarket/LondonFeeMarket.java": "ecfbf90b94d89d69d793b977a94eb8505f7765d184ee6480731112d7a22d6da0"
+      },
+      "spec_sha256": "06942614aaace74989c3a2e1cda6e91f1f53411a1fe14feac0b10a9cffdecadf",
+      "status": "PARTIAL_MATCH",
+      "confidence": 75,
+      "issues": [
+        {
+          "type": "INCORRECT_LOGIC",
+          "severity": "MEDIUM",
+          "spec_reference": "EIP-1559 specification",
+          "code_location": "LondonFeeMarket.java:20",
+          "description": "The base fee calculation logic is incorrect. It should be based on the parent block's gas used and target gas used.",
+          "potential_impact": "This could lead to security issues or consensus failures if the base fee is not correctly calculated.",
+          "suggestion": "Update the base fee calculation logic in LondonFeeMarket.java."
+        }
+      ],
+      "summary": "The code partially implements the EIP-1559 specification, but there are some deviations from the specified behavior. The base fee calculation logic should be based on the parent block's gas used and target gas used.",
+      "meta": {
+        "model": "qwen2.5-coder-0.5b",
+        "latency_s": 26.64,
+        "model_version": "qwen2.5-coder-0.5b",
+        "finish_reason": "stop",
+        "prompt_token_count": 1875,
+        "candidates_token_count": 200
+      },
+      "raw_response": "{\n    \"status\": \"PARTIAL_MATCH\",\n    \"confidence\": 75,\n    \"issues\": [\n        {\n            \"type\": \"INCORRECT_LOGIC\",\n            \"severity\": \"MEDIUM\",\n            \"spec_reference\": \"EIP-1559 specification\",\n            \"code_location\": \"LondonFeeMarket.java:20\",\n            \"description\": \"The base fee calculation logic is incorrect. It should be based on the parent block's gas used and target gas used.\",\n            \"potential_impact\": \"This could lead to security issues or consensus failures if the base fee is not correctly calculated.\",\n            \"suggestion\": \"Update the base fee calculation logic in LondonFeeMarket.java.\"\n        }\n    ],\n    \"summary\": \"The code partially implements the EIP-1559 specification, but there are some deviations from the specified behavior. The base fee calculation logic should be based on the parent block's gas used and target gas used.\"\n}"
+    }
+  ]
+}

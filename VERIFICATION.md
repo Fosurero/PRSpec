@@ -21,6 +21,10 @@ A [clean runner](https://github.com/PRSpec/PRSpec/actions/runs/51777977890/job/1
 The [release assets](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) matched the reviewed checksums after public download.
 See [immutable references](docs/release-2.0.0.md) and the [local Besu report](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/DEMO.md). The model's one claim appears to be a false positive.
 
+### Fresh clean-checkout reproduction · December 29, 2026 (local time)
+
+The full tagged-release `./scripts/demo.sh` run completed in **130.34 seconds** after clone, using a new checkout and empty uv cache/Python install directory on Linux x86-64. All three deterministic checks matched; a real local-model request produced the three report formats and exited 0. The raw model candidate was a false positive as phrased, not a confirmed vulnerability. [Reproduction record, output and transcript](docs/evidence/2026-12-29/clean-checkout/README.md).
+
 ### Earlier candidate runs
 
 [Run #3](https://github.com/PRSpec/PRSpec/actions/runs/51736440769) passed all five jobs at [`9ca0845`](https://github.com/PRSpec/PRSpec/commit/9ca08454c61d9844d97a3b7c91124c197b7c2078) before the merge.

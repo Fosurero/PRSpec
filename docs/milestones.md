@@ -40,6 +40,7 @@ The script sets up an isolated environment, verifies pinned source and model dow
 
 ### 3. Compare with the recorded evidence
 
+- [Fresh clean-checkout reproduction](evidence/2026-12-29/clean-checkout/README.md): full demo completed in **130 seconds**, including setup and downloads; 3/3 witness checks matched and all reports were generated (exit 0).
 - [Recorded sample analysis and demo result](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/DEMO.md).
 - [Passing public CI, all five jobs](https://github.com/PRSpec/PRSpec/actions/runs/51776405070).
 - [Clean-runner release verification](https://github.com/PRSpec/PRSpec/actions/runs/51777977890): anonymous image pull by digest, smoke test, wheel checksum and installation.

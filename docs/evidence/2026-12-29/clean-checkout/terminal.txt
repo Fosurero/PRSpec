@@ -1,0 +1,122 @@
+Downloading cpython-3.13.18-linux-x86_64-gnu (download) (30.2MiB)
+ Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+Using CPython 3.13.18
+Creating virtual environment at: .prspec-demo/venv
+Activate with: source .prspec-demo/venv/bin/activate
+WARNING: The directory '[user cache]/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: prspec
+  Building wheel for prspec (pyproject.toml): started
+  Building wheel for prspec (pyproject.toml): finished with status 'done'
+  Created wheel for prspec: filename=prspec-2.0.0-py3-none-any.whl size=82366 sha256=fc788a387a452e2d76882c2bb81528d37919429b7243ac0c3409f6895d8a4bd4
+  Stored in directory: [temporary wheel cache]
+Successfully built prspec
+Installing collected packages: prspec
+Successfully installed prspec-2.0.0
+WARNING: The directory '[user cache]/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+PRSpec, version 2.0.0
+Installed CLI: [checkout root]/PRSpec/.prspec-demo/venv/bin/prspec
+EIPs/EIPS/eip-1559.md: OK
+besu/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/feemarket/LondonFeeMarket.java: OK
+besu/config/src/main/java/org/hyperledger/besu/config/GenesisConfig.java: OK
+# PRSpec witness matrix: EIP-1559
+
+- Spec: `ethereum/EIPs@542e62eb129517130b7facc52bbb9a1f333c711e` (`EIPS/eip-1559.md`, sha256 `4460ad966a22d850…`)
+- besu: `8f01c7a3200780b00163ab76d544e0ef6646da41`
+
+Deterministic check (no LLM): spec constant vs. the value found at the client anchor. ✅ match · ❌ mismatch · ⚠️ could not check (fail-closed) · ⚪ no anchor yet.
+
+| Rule | Spec constant | Spec value | besu |
+| --- | --- | --- | --- |
+| `EIP1559-ELASTICITY` | `ELASTICITY_MULTIPLIER` | `2` | ✅ |
+| `EIP1559-DENOMINATOR` | `BASE_FEE_MAX_CHANGE_DENOMINATOR` | `8` | ✅ |
+| `EIP1559-INITIAL-BASE-FEE` | `INITIAL_BASE_FEE` | `1000000000` | ✅ |
+
+## Evidence
+
+All mapped rules match.
+
+Limits: constants and simple derived values only; a ✅ is not a proof of behavioural compliance. Anchors are reviewed against the commits listed in the rulebook; a moved constant shows as ⚠️, never as ✅.
+
+wrote output/witness.json
+wrote output/witness.md
+output/base-fee.txt: OK
+Downloading llama.tar.gz...
+llama.tar.gz: OK
+Downloading qwen.gguf...
+qwen.gguf: OK
+Local model review of EIP-1559 lines 152-155 and 182-195. CPU inference may take several minutes.
+
+  ██████╗ ██████╗ ███████╗██████╗ ███████╗ ██████╗
+  ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██╔════╝
+  ██████╔╝██████╔╝███████╗██████╔╝█████╗  ██║
+  ██╔═══╝ ██╔══██╗╚════██║██╔═══╝ ██╔══╝  ██║
+  ██║     ██║  ██║███████║██║     ███████╗╚██████╗
+  ╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝     ╚══════╝ ╚═════╝
+
+╭─────────────────────────────── Configuration ────────────────────────────────╮
+│   EIP         1559                                                           │
+│   Client      besu                                                           │
+│   Provider    local                                                          │
+│   Model       qwen2.5-coder-0.5b                                             │
+│   Code        besu @ 8f01c7a3200780b00163ab76d544e0ef6646da41                │
+│   Spec        output/base-fee.txt                                            │
+│   Output      json,markdown,html                                             │
+│   Verify      off                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Joint context: these sources are sent together in one model request             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┓
+┃ Source                                          ┃ Bytes ┃ SHA-256 (first 16) ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━┩
+│ ethereum/core/src/main/java/org/hyperledger/be… │ 4,793 │ ecfbf90b94d89d69   │
+│ spec: output/base-fee.txt                       │ 1,044 │ 06942614aaace749   │
+└─────────────────────────────────────────────────┴───────┴────────────────────┘
+  Joint analysis of 1 files in one model request ━━━━━━━━━━━━━━━━━━━ 1/1 0:00:27
+╭───────────────────────────── Executive Summary ──────────────────────────────╮
+│                                                                              │
+│  PRSpec reported 1 analysis unit for besu's EIP-1559 implementation using    │
+│  Local (qwen2.5-coder-0.5b). Overall status: PARTIAL. Average                │
+│  model-reported confidence: 75% (not a calibrated probability). 1 issue      │
+│  detected (1 medium).                                                        │
+│                                                                              │
+│  Multi-file context — PARTIAL_MATCH (1 issues): The code partially           │
+│  implements the EIP-1559 specification, but there are some deviations from   │
+│  the specified behavior. The                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+EIP-1559 Compliance Report - 
+            besu             
+╭─────────────────┬─────────╮
+│ Metric          │ Value   │
+├─────────────────┼─────────┤
+│ Overall Status  │ PARTIAL │
+│ Confidence      │ 75%     │
+│ Analysis units  │ 1       │
+│ Total Issues    │ 1       │
+│ High Severity   │ 0       │
+│ Medium Severity │ 1       │
+│ Low Severity    │ 0       │
+╰─────────────────┴─────────╯
+Code commit: 8f01c7a3200780b00163ab76d544e0ef6646da41 · Spec SHA-256: 
+06942614aaace749 · Model version: qwen2.5-coder-0.5b · Tokens: input 1,875, 
+output 200 · Model latency: 26.64 s
+
+╭─────────────────────────── Status: PARTIAL_MATCH ────────────────────────────╮
+│ Multi-file context                                                           │
+│ The code partially implements the EIP-1559 specification, but there are some │
+│ deviations from the specified behavior. The base fee calculation logic       │
+│ should be based on the parent block's gas used and target gas used.          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  ● [MEDIUM] The base fee calculation logic is incorrect. It should be based on 
+the parent block's gas used and target gas used.
+
+✓ Report saved to: output/prspec_eip1559_besu_20261229_002510.json
+✓ Report saved to: output/prspec_eip1559_besu_20261229_002510.md
+✓ Report saved to: output/prspec_eip1559_besu_20261229_002510.html
+real 130.34
+user 63.55
+sys 4.68
