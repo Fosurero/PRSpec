@@ -1,6 +1,6 @@
 # PRSpec — Milestone A delivery
 
-**Production-ready packaging and documentation · v2.0.0 · submitted for review**
+**Production-ready packaging and documentation · v2.0.0 · accepted January 1, 2027**
 
 PRSpec compares Ethereum execution-client code against pinned EIP text. The
 Milestone A delivery includes an installable CLI, Docker image, reproducible
@@ -46,6 +46,5 @@ downloads hashed dependencies and approximately 516 MB of model/server assets.
 
 ## Review status
 
-The deliverables and evidence above are submitted for Milestone A review.
-Formal acceptance is recorded separately by TheDAO's reviewer.
+Milestone A was marked complete on January 1, 2027 on the [official TheDAO initiative page](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones), with all three acceptance criteria checked and this evidence page linked.
 For broader project progress, see the [milestone tracker](milestones.md).
