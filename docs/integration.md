@@ -237,6 +237,62 @@ per-file mode makes one per selected file. Default verification adds two per fin
 Multiple output formats reuse results. Retries and [truncated attempts](evidence/2026-11-10/besu-pr5786/before-truncated.json)
 can cost money too. Cached tokens, negotiated discounts, taxes and provider changes affect invoices.
 
+### Gemini and OpenAI API estimates
+
+The default `gemini-3.8-flash` in [config.yaml](../config.yaml) uses the same
+analysis input as the other API providers. For approved cloud use, configure
+the key with the environment variables in the [CLI configuration reference](../README.md#configuration)
+and use `venv/bin/prspec analyze --provider gemini "${args[@]}"` from the
+[API example above](#local-and-api-key-paths). The command may incur charges.
+
+The [Gemini standard pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+effective **2027-01-01** is $1.50 per million uncached input tokens and
+$7.50 per million output tokens, including thinking. The alternative
+`gpt-6.1-sol` in config.yaml is listed at $2.00 / $10.00 per million
+[input / output tokens](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
+for standard requests up to 272K input tokens. Both prices were checked
+2027-01-01.
+
+| Workload basis (one analysis run, verification off) | Assumed input tokens | Assumed billed output tokens | Gemini estimate (USD) | OpenAI estimate (USD) |
+| --- | ---: | ---: | ---: | ---: |
+| Focused Besu [historical run](evidence/2026-11-10/besu-pr5786/before.json) | 5,961 | 4,229 | 0.040659 | 0.054212 |
+| [LondonFeeMarket baseline](evidence/2026-11-10/meta-live/scoreboard/raw/run1-baseline-LondonFeeMarket.json) | 9,157 | 5,450 | 0.054611 | 0.072814 |
+| Planning scenario with additional reasoning allowance | 10,000 | 8,000 | 0.075000 | 0.100000 |
+
+Calculation: `(input_tokens × input_rate + billed_output_tokens × output_rate) / 1,000,000`.
+The first two rows reprice recorded workload sizes from Meta; they are not
+live Gemini or OpenAI measurements. Provider tokenization, structured
+response length and reasoning usage can differ. The planning scenario is
+illustrative, not a spending limit. Count all verification requests and
+retries separately; inspect provider usage metadata and reconcile the bill
+for an actual paid run. API estimates exclude discounts, taxes, caching,
+tool charges and runner costs. No paid API request was needed for this estimate.
+
+### Measured local CPU example
+
+On **2027-01-01** the unchanged v2.0.0 tag was run again with the existing
+private demo cache (dependencies, model and pinned input files already
+downloaded). [Recorded terminal output](evidence/2027-01-01/local-benchmark/terminal.txt)
+contains the hardware, version, witness checks, model usage, timing and exit status.
+
+| Item | Observed |
+| --- | --- |
+| Hardware | Linux x86-64 virtual environment, AMD EPYC 9V74 CPU, 9 logical CPUs visible, 9.7 GiB RAM visible |
+| Model | Qwen2.5-Coder-0.5B-Instruct Q4_K_M, llama.cpp CPU inference, 2 inference threads, no GPU |
+| Workload | One focused EIP-1559/Besu analysis; deterministic witnesses 3/3 matched |
+| Model usage and latency | 1,875 prompt tokens, 200 output tokens; 33.64 s measured inference/request latency |
+| Full cached demo wall time | **43.348 s**, exit 0; JSON, Markdown and HTML emitted |
+| Model API fees | **$0** (local inference) |
+| Illustrative compute cost | **$0.0012 per cached run**, using an assumed $0.10 per machine-hour: 43.348 × 0.10 / 3,600 |
+
+The hourly price is a budgeting assumption, not an invoice or a measured
+electricity charge. Replace it with the actual price for your machine;
+network, storage and setup are separate. The earlier
+[clean-checkout run](evidence/2026-12-29/clean-checkout/README.md)
+measured 130.34 s including downloads and setup. Both runs completed; the
+small local model's base-fee candidate was a false positive as explained
+in that evidence. These timing samples do not establish model accuracy.
+
 For a new supported Meta JSON report use `python3 scripts/estimate_cost.py PATH`.
 Inspect `results[].meta` and `results[].issues[].verification.calls[].meta`.
 The calculator rejects unknown rates and missing recorded counts. SDK retries and
