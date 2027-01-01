@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024"><rect x="32" y="32" width="960" height="960" rx="216" fill="#111B28"/><g transform="translate(213 231) scale(2.55)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M92 45 L27 110 L92 175" stroke="#F5F8FA" stroke-width="24"/><path d="M83 110 L120 147 L207 60" stroke="#8DE9C3" stroke-width="24"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024"><rect x="32" y="32" width="960" height="960" rx="216" fill="#111B28"/><g transform="translate(213 231) scale(2.55)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><defs>
+  <linearGradient id="lgRimp1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".20" stop-color="#E6F1F5" stop-opacity=".95"/><stop offset=".46" stop-color="#DFEAF0" stop-opacity=".45"/><stop offset=".76" stop-color="#9AB0BD" stop-opacity=".9"/><stop offset="1" stop-color="#EAF4F8" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="lgBodyp1" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#DDEAF0" stop-opacity=".54"/><stop offset=".22" stop-color="#DFEAF0" stop-opacity=".49"/><stop offset=".49" stop-color="#DFEAF0" stop-opacity=".25"/><stop offset=".70" stop-color="#DFEAF0" stop-opacity=".52"/><stop offset="1" stop-color="#99A8B1" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="lgSpecp1" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#FFFFFF" stop-opacity=".97"/><stop offset=".24" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".50" stop-color="#FFFFFF" stop-opacity=".03"/><stop offset=".72" stop-color="#FFF8F2" stop-opacity=".62"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".88"/></linearGradient>
+  <linearGradient id="lgLowerp1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60727C" stop-opacity=".18"/><stop offset=".55" stop-color="#6B808D" stop-opacity=".36"/><stop offset="1" stop-color="#E4EFF8" stop-opacity=".6"/></linearGradient>
+  <mask id="lgRimMaskp1" maskUnits="userSpaceOnUse" x="5" y="28" width="110" height="168"><path d="M92 45 L27 110 L92 175" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 45 L27 110 L92 175" fill="none" stroke="black" stroke-width="20.4" stroke-linecap="round" stroke-linejoin="round"/></mask>
+  <mask id="lgLensp1" maskUnits="userSpaceOnUse" x="5" y="28" width="110" height="168"><path d="M92 45 L27 110 L92 175" fill="none" stroke="white" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/></mask>
+  <filter id="lgBlurp1" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="1.5"/></filter>
+  <pattern id="lgRefractp1" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="translate(7 4) scale(1.08 .88)"><path d="M34 0H0V34" fill="none" stroke="#CDEBE2" stroke-opacity=".36" stroke-width="1"/></pattern>
+ </defs>
+ <path d="M92 45 L27 110 L92 175" stroke="#000000" stroke-width="25" opacity=".14" transform="translate(1 2)" filter="url(#lgBlurp1)"/>
+ <path d="M92 45 L27 110 L92 175" stroke="#DFEAF0" stroke-width="22" opacity=".21"/>
+ 
+ <path d="M92 45 L27 110 L92 175" stroke="url(#lgBodyp1)" stroke-width="21.5"/>
+ <path d="M92 45 L27 110 L92 175" stroke="url(#lgRimp1)" stroke-width="24" mask="url(#lgRimMaskp1)"/>
+ <g mask="url(#lgLensp1)">
+ <path d="M95 40 L33 110 L95 170" stroke="url(#lgSpecp1)" stroke-width="2.1"/>
+ <path d="M97 40 L35 110 L97 170" stroke="#FFFFFF" stroke-width="3.2" opacity=".18" filter="url(#lgBlurp1)"/>
+ <path d="M90 51 L22 110 L90 181" stroke="url(#lgLowerp1)" stroke-width="1.8"/>
+ </g>
+ </g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><defs>
+  <linearGradient id="lgRimp2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E2FFF0" stop-opacity=".95"/><stop offset=".20" stop-color="#BDF9E4" stop-opacity=".95"/><stop offset=".46" stop-color="#8DE9C3" stop-opacity=".45"/><stop offset=".76" stop-color="#36A988" stop-opacity=".9"/><stop offset="1" stop-color="#D8FFED" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="lgBodyp2" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#C8FCE9" stop-opacity=".54"/><stop offset=".22" stop-color="#8DE9C3" stop-opacity=".49"/><stop offset=".49" stop-color="#8DE9C3" stop-opacity=".25"/><stop offset=".70" stop-color="#8DE9C3" stop-opacity=".52"/><stop offset="1" stop-color="#36AB84" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="lgSpecp2" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#FFFFFF" stop-opacity=".97"/><stop offset=".24" stop-color="#E7FFF4" stop-opacity=".12"/><stop offset=".50" stop-color="#FFFFFF" stop-opacity=".03"/><stop offset=".72" stop-color="#FFF8F2" stop-opacity=".62"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".88"/></linearGradient>
+  <linearGradient id="lgLowerp2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14684F" stop-opacity=".18"/><stop offset=".55" stop-color="#155B4B" stop-opacity=".36"/><stop offset="1" stop-color="#D6FFEF" stop-opacity=".6"/></linearGradient>
+  <mask id="lgRimMaskp2" maskUnits="userSpaceOnUse" x="62" y="35" width="170" height="135"><path d="M83 110 L120 147 L207 60" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 110 L120 147 L207 60" fill="none" stroke="black" stroke-width="20.4" stroke-linecap="round" stroke-linejoin="round"/></mask>
+  <mask id="lgLensp2" maskUnits="userSpaceOnUse" x="62" y="35" width="170" height="135"><path d="M83 110 L120 147 L207 60" fill="none" stroke="white" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/></mask>
+  <filter id="lgBlurp2" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="1.5"/></filter>
+  <pattern id="lgRefractp2" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="translate(7 4) scale(1.08 .88)"><path d="M34 0H0V34" fill="none" stroke="#CDEBE2" stroke-opacity=".36" stroke-width="1"/></pattern>
+ </defs>
+ <path d="M83 110 L120 147 L207 60" stroke="#000000" stroke-width="25" opacity=".14" transform="translate(1 2)" filter="url(#lgBlurp2)"/>
+ <path d="M83 110 L120 147 L207 60" stroke="#8DE9C3" stroke-width="22" opacity=".21"/>
+ 
+ <path d="M83 110 L120 147 L207 60" stroke="url(#lgBodyp2)" stroke-width="21.5"/>
+ <path d="M83 110 L120 147 L207 60" stroke="url(#lgRimp2)" stroke-width="24" mask="url(#lgRimMaskp2)"/>
+ <g mask="url(#lgLensp2)">
+ <path d="M83 103.8 L120 140.8 L207 53.8" stroke="url(#lgSpecp2)" stroke-width="2.1"/>
+ <path d="M83 102 L120 139 L207 52" stroke="#FFFFFF" stroke-width="3.2" opacity=".18" filter="url(#lgBlurp2)"/>
+ <path d="M83 117 L120 154 L207 67" stroke="url(#lgLowerp2)" stroke-width="1.8"/>
+ </g>
+ </g></g></svg>
