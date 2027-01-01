@@ -23,7 +23,7 @@ Use the visibly fine technical grid and original midnight/deep-teal gradient wit
 
 - [README banner](assets/prspec-banner.svg) — 1600 × 480.
 - [Dark-background lockup](assets/prspec-lockup-dark.svg) and [light-background lockup](assets/prspec-lockup-light.svg).
-- [Standalone icon](assets/prspec-mark-light.svg) and [avatar](assets/prspec-avatar.svg).
+- [Standalone icon](assets/prspec-mark-light.svg) and [avatar](assets/prspec-avatar.svg). The preferred social avatar uses the dark gradient and grid, a larger centered mark, and stronger glass contrast for legibility at small sizes.
 
 ## Social and grant announcements
 
