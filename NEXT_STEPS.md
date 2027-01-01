@@ -1,8 +1,8 @@
 # Next steps
 
-## Milestone A evidence
+## Milestone A accepted
 
-[PRSpec 2.0.0](docs/release-2.0.0.md) is available from the project fork. Keep the [technical evidence](VERIFICATION.md#public-ci) tied to the tagged commit. Record formal acceptance in the [milestone tracker](docs/milestones.md) only after the designated reviewer confirms it.
+[PRSpec 2.0.0](docs/release-2.0.0.md) is available from the project fork. Keep the [technical evidence](VERIFICATION.md#public-ci) tied to the tagged commit. [TheDAO marked Milestone A complete](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones) on January 1, 2027. The [milestone tracker](docs/milestones.md) records the outcome. The next grant deliverable is Milestone B: first client onboarding.
 
 ## Evaluation
 
