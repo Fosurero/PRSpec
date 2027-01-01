@@ -1,4 +1,4 @@
-# PRSpec
+<p align="center"><img src="docs/assets/prspec-banner.svg" alt="PRSpec — Ethereum specs, checked against client code." width="100%"></p>
 
 **Spec-to-client evidence for Ethereum execution clients.** PRSpec checks Besu, go-ethereum,
 Nethermind and Reth source code against the EIP text they implement. It uses deterministic
