@@ -1,0 +1,30 @@
+# PRSpec brand identity
+
+Approved: 2027-01-01.
+
+## Core identity
+
+Use the angle-bracket and check-mark logo, **PRSpec** custom wordmark, and the monospaced tagline **Code should match the spec.** The wordmark and tagline are supplied as outlined artwork; do not retype them or substitute another font. Keep their original proportions and spacing. Use the icon alone at small sizes.
+
+## Palette
+
+| Role | Color |
+|---|---|
+| Midnight background | `#111B28` |
+| Secondary deep teal | `#17303A` |
+| Mint accent | `#8DE9C3` |
+| Off-white | `#F5F8FA` |
+| Light-background ink | `#192632` |
+| Light-background green | `#16866A` |
+
+Use a subtle technical grid and generous spacing. The primary logo is white and mint on dark backgrounds, and dark ink and green on light backgrounds. Avoid stretching, heavy shadows, altering the logo geometry, or using alternate wordmarks. Manrope is the supporting UI/headline typeface; a monospace face is appropriate for technical labels. The supplied logo lettering remains an asset, not a typeface.
+
+## Repository assets
+
+- [README banner](assets/prspec-banner.svg) — 1600 × 480.
+- [Dark-background lockup](assets/prspec-lockup-dark.svg) and [light-background lockup](assets/prspec-lockup-light.svg).
+- [Standalone icon](assets/prspec-mark-light.svg) and [avatar](assets/prspec-avatar.svg).
+
+## Social and grant announcements
+
+Use the same design language for milestone updates. Keep milestones, acceptance and disbursement distinct. Include third-party logos only after permission for the relevant use; preserve their official colors, proportions and clear space. Keep grant acknowledgments visually secondary to PRSpec, under a label such as “Grant support.” Follow the grant's publicity review requirement for announcements. Do not use funder logos as permanent components of the PRSpec logo.
