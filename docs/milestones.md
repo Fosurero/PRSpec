@@ -4,7 +4,7 @@ PRSpec compares Ethereum execution-client source code with the EIP revisions it 
 
 | Milestone | Planning window (tentative) | Status |
 | --- | --- | --- |
-| A — Production-ready packaging and docs | December 2026 | ✅ Published December 25, 2026; ready for review |
+| A — Production-ready packaging and docs | December 2026 | ✅ [Accepted January 1, 2027](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones) (published December 25, 2026) |
 | B — First client onboarding | January–February 2027 | Planned |
 | C — Live pipeline integration and continuous checking | February–March 2027 | Planned |
 | D — Multi-client adoption | March–April 2027 | Planned |
@@ -50,4 +50,4 @@ The script sets up an isolated environment, verifies pinned source and model dow
 
 For the complete setup requirements, alternative local/API configurations, Docker build, troubleshooting and cost calculations, see the [detailed integration and reproduction guide](integration.md). The [full milestone criteria and detailed evidence](milestone-details.md) and [verification record](../VERIFICATION.md#public-ci) remain available for deeper review.
 
-**Submission status:** all three technical criteria are complete; formal reviewer acceptance is pending.
+**Review status:** Milestone A was marked complete on January 1, 2027 by [TheDAO](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones), with all three acceptance criteria checked and its evidence linked.
