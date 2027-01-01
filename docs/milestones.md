@@ -14,12 +14,14 @@ Planning windows do not amend the grant agreement. Formal acceptance is confirme
 
 ## A — Production-ready packaging and docs
 
+[Milestone A delivery and evidence](milestone-a.md) is the dedicated reference for this milestone.
+
 ### 1. Check the published deliverables
 
 | Acceptance criterion | Evidence |
 | --- | --- |
 | ✅ CLI, Docker distribution and reproducible build | [PRSpec v2.0.0 release and checksums](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) · [Docker image and pinned digest](release-2.0.0.md) |
-| ✅ Local and API-based integration guide with per-run costs | [Integration guide](https://github.com/PRSpec/PRSpec/blob/v2.0.0/docs/integration.md) · [Cost estimates](https://github.com/PRSpec/PRSpec/blob/v2.0.0/docs/integration.md#per-run-cost) |
+| ✅ Local and API-based integration guide with per-run costs | [Integration guide](integration.md) · [Cost estimates](integration.md#per-run-cost) |
 | ✅ Public CI running PRSpec's own tests | [5/5 jobs passed](https://github.com/PRSpec/PRSpec/actions/runs/51776405070): 288 tests passed on each of Python 3.10, 3.12 and 3.13 (2 credential-dependent tests skipped), Docker smoke test passed, and 34 pinned-client witness checks matched (2 unmapped). |
 
 The release and passing CI refer to the same [tagged source commit](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d), merged upstream in [PR #30](https://github.com/Fosurero/PRSpec/pull/30). The project-managed publication repository hosts the release and CI.
@@ -41,10 +43,11 @@ The script sets up an isolated environment, verifies pinned source and model dow
 ### 3. Compare with the recorded evidence
 
 - [Fresh clean-checkout reproduction](evidence/2026-12-29/clean-checkout/README.md): full demo completed in **130 seconds**, including setup and downloads; 3/3 witness checks matched and all reports were generated (exit 0).
+- [Measured local CPU benchmark and per-run cost](integration.md#measured-local-cpu-example): 43.348 s with cached setup; recorded hardware and $0 model API fees.
 - [Recorded sample analysis and demo result](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/DEMO.md).
 - [Passing public CI, all five jobs](https://github.com/PRSpec/PRSpec/actions/runs/51776405070).
 - [Clean-runner release verification](https://github.com/PRSpec/PRSpec/actions/runs/51777977890): anonymous image pull by digest, smoke test, wheel checksum and installation.
 
-For the complete setup requirements, alternative local/API configurations, Docker build, troubleshooting and cost calculations, see the [detailed integration and reproduction guide](https://github.com/PRSpec/PRSpec/blob/v2.0.0/docs/integration.md). The [full milestone criteria and detailed evidence](milestone-details.md) and [verification record](../VERIFICATION.md#public-ci) remain available for deeper review.
+For the complete setup requirements, alternative local/API configurations, Docker build, troubleshooting and cost calculations, see the [detailed integration and reproduction guide](integration.md). The [full milestone criteria and detailed evidence](milestone-details.md) and [verification record](../VERIFICATION.md#public-ci) remain available for deeper review.
 
 **Submission status:** all three technical criteria are complete; formal reviewer acceptance is pending.
