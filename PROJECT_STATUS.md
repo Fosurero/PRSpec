@@ -4,7 +4,7 @@
 
 The `PRSpec/PRSpec` project fork published [PRSpec 2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0) from [`0344cd5`](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
 [All five fork CI jobs](https://github.com/PRSpec/PRSpec/actions/runs/51776405070) passed. [Independent verification](https://github.com/PRSpec/PRSpec/actions/runs/51777977890) covered a clean installation and an anonymous container pull.
-See the [integration guide](docs/integration.md), [immutable references](docs/release-2.0.0.md) and [verification record](VERIFICATION.md#public-ci). Formal reviewer acceptance is pending.
+See the [integration guide](docs/integration.md), [immutable references](docs/release-2.0.0.md) and [verification record](VERIFICATION.md#public-ci). [TheDAO marked Milestone A complete](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones) on January 1, 2027, with all three criteria checked.
 
 The [Besu fork run](docs/evidence/2026-11-12/besu-fork-e2e/README.md) and the [historical replay of PR #5786](pilot/besu/DEMO.md) are separate experiments. Neither establishes client-team adoption. See the [milestone tracker](docs/milestones.md) for outstanding work.
 
