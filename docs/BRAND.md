@@ -4,7 +4,7 @@ Approved: 2027-01-01.
 
 ## Core identity
 
-Use the angle-bracket and check-mark logo, **PRSpec** custom wordmark, and the monospaced tagline **Code should match the spec.** The wordmark and tagline are supplied as outlined artwork; do not retype them or substitute another font. Keep their original proportions and spacing. Use the icon alone at small sizes.
+Use the angle-bracket and check-mark logo in mint-tinted Liquid Glass, **PRSpec** custom wordmark, and the monospaced tagline **Code should match the spec.** The wordmark and tagline are supplied as outlined artwork; do not retype them or substitute another font. Keep their original proportions and spacing. Use the icon alone at small sizes.
 
 ## Palette
 
@@ -17,7 +17,7 @@ Use the angle-bracket and check-mark logo, **PRSpec** custom wordmark, and the m
 | Light-background ink | `#192632` |
 | Light-background green | `#16866A` |
 
-Use a subtle technical grid and generous spacing. The primary logo is white and mint on dark backgrounds, and dark ink and green on light backgrounds. Avoid stretching, heavy shadows, altering the logo geometry, or using alternate wordmarks. Manrope is the supporting UI/headline typeface; a monospace face is appropriate for technical labels. The supplied logo lettering remains an asset, not a typeface.
+Use the visibly fine technical grid and original midnight/deep-teal gradient with generous spacing. The approved mark uses a translucent frosted-neutral bracket and a translucent mint check with reflective edges. Use the provided background-specific variants on dark and light surfaces. Avoid stretching, heavy shadows, altering the logo geometry, or using alternate wordmarks. Manrope is the supporting UI/headline typeface; a monospace face is appropriate for technical labels. The supplied logo lettering remains an asset, not a typeface. Preserve the Liquid Glass material as supplied; do not flatten or recolor the mark in new artwork without approval. Use the approved flat mint palette for text, status highlights, and decorative graphics.
 
 ## Repository assets
 
