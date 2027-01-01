@@ -12,7 +12,9 @@ verification where it cannot. Use pinned inputs to make the source evidence repr
 <img src="https://img.shields.io/badge/version-2.0.0-informational.svg" alt="2.0.0">
 </p>
 
-> **[PRSpec 2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0)** is available from the `PRSpec/PRSpec` project fork.
+> **Official publication repository:** [PRSpec/PRSpec](https://github.com/PRSpec/PRSpec) is the project-maintained fork used for official releases, release tags, container images and CI. [Fosurero/PRSpec](https://github.com/Fosurero/PRSpec) remains the canonical source repository.
+>
+> **[PRSpec 2.0.0](https://github.com/PRSpec/PRSpec/releases/tag/v2.0.0)** is available from the official publication repository.
 > [Download the CLI wheel](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/prspec-2.0.0-py3-none-any.whl) · [SHA-256](https://github.com/PRSpec/PRSpec/releases/download/v2.0.0/SHA256SUMS) · [Docker image](https://github.com/PRSpec/PRSpec/pkgs/container/prspec) · [Installation and costs](docs/integration.md#install-the-published-release)
 >
 > The badge follows fork main. [Fork CI #4](https://github.com/PRSpec/PRSpec/actions/runs/51776405070) passed all five jobs on [the tagged source](https://github.com/PRSpec/PRSpec/commit/0344cd5f198822068cb18820a6b2f1bf957b486d).
