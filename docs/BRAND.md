@@ -4,7 +4,7 @@ Approved: 2027-01-01.
 
 ## Core identity
 
-Use the angle-bracket and check-mark logo in mint-tinted Liquid Glass, **PRSpec** custom wordmark, and the monospaced tagline **Code should match the spec.** The wordmark and tagline are supplied as outlined artwork; do not retype them or substitute another font. Keep their original proportions and spacing. Use the icon alone at small sizes.
+Use the angle-bracket and check-mark logo in mint-tinted Liquid Glass, **PRSpec** custom wordmark, and the monospaced tagline **Code should match the spec.** The wordmark has an approved frosted silver gradient harmonized with the neutral glass bracket; use the supplied outlines. The wordmark and green tagline are supplied as outlined artwork; do not retype them or substitute another font. Keep their original proportions and spacing. Use the icon alone at small sizes.
 
 ## Palette
 
