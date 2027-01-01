@@ -288,7 +288,7 @@ remains available for voluntary contributions.
 
 | Milestone | Tentative delivery target | Status |
 | --- | --- | --- |
-| A — Production-ready packaging and docs | Late Dec 2026 / early Jan 2027 | Published; reviewer acceptance pending |
+| A — Production-ready packaging and docs | Late Dec 2026 / early Jan 2027 | ✅ [Accepted January 1, 2027](https://initiatives.thedao.fund/initiative/automated-eip-compliance-checks-for-ethereum-clients#milestones) |
 | B — First client onboarding | Jan–Feb 2027 | Planned |
 | C — Live pipeline integration and continuous checking | Feb–Mar 2027 | Planned |
 | D — Multi-client adoption | Mar–Apr 2027 | Planned |
